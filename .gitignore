@@ -26,3 +26,7 @@ store/DASHBOARD-DISCLOSURES.md
 store/REVIEWER-NOTES.md
 store/PUBLIC-PAGES.md
 store/ASSETS.md
+
+# Store media and capture evidence stay local
+store/assets/*.png
+store/assets/manifest.json

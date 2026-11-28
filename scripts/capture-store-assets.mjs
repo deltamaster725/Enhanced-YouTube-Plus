@@ -1,6 +1,8 @@
+import {copyFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {browserChannel,reportBrowser} from './browser-channel.mjs';import {createRequire} from 'node:module';import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';import {tmpdir} from 'node:os';import {build} from 'esbuild';import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)(process.argv[2]||'playwright'),version=JSON.parse(await readFile('package.json','utf8')).version,readiness=JSON.parse(await readFile(`store-output/readiness-edge-${version}.json`,'utf8')),profile=await mkdtemp(resolve(tmpdir(),'yte-listing-assets-'));let context;
+await mkdir('store/assets',{recursive:true});await copyFile('public/icons/icon-128.png','store/assets/logo-128.png');
 const bundle=await build({stdin:{resolveDir:process.cwd(),contents:"export {defaultAppearance} from './src/appearance-model';export {defaultGlass} from './src/visual-effects';"},bundle:true,write:false,format:'esm'}),api=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 try{
  context=await chromium.launchPersistentContext(profile,{channel:browserChannel,headless:true,reducedMotion:'reduce',viewport:{width:1280,height:800},deviceScaleFactor:1,args:[`--disable-extensions-except=${readiness.directory}`,`--load-extension=${readiness.directory}`]});await reportBrowser(context);context.setDefaultTimeout(12000);const worker=context.serviceWorkers()[0]||await context.waitForEvent('serviceworker');

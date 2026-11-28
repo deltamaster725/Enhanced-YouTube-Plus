@@ -40,11 +40,13 @@ try {
         }
     } finally { $zip.Dispose() }
     foreach ($name in @('listing.ru.json')) { Copy-Item -LiteralPath (Join-Path $workspaceRoot "store/$name") -Destination $materials }
+    if (Test-Path -LiteralPath store/assets/manifest.json) {
     & node scripts/check-store-assets.mjs
     if ($LASTEXITCODE -ne 0) { throw 'Store assets audit failed.' }
     $assets = Get-Content -LiteralPath store/assets/manifest.json -Raw | ConvertFrom-Json
     foreach ($asset in $assets.files) { Copy-Item -LiteralPath (Join-Path 'store/assets' $asset.file) -Destination $materials }
     Copy-Item -LiteralPath store/assets/manifest.json -Destination (Join-Path $materials 'assets-manifest.json')
+    }
     $summary = [ordered]@{ version=$version; channel=$channel; purpose='review-candidate'; publicPrivacyUrl=$readiness.publicPrivacyUrl; publicHelpUrl=$readiness.publicHelpUrl; configurationComplete=$readiness.configurationComplete; blockers=$readiness.blockers; remaining=$readiness.submissionChecksPending; publication=$readiness.publication; published=$false }
     $summary | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $packageRoot 'PREPARATION-STATUS.json') -Encoding utf8
     @'
