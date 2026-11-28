@@ -1,4 +1,4 @@
-Enhanced YouTube+ — third-party runtime components
+YT Enhance+ — third-party runtime components
 
 Project source is under LICENSE. User-imported images/UI packages retain their own authors’ terms.
 

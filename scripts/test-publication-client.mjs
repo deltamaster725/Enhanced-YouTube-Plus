@@ -1,0 +1,16 @@
+import {build} from 'esbuild';
+import assert from 'node:assert/strict';
+const bundle=await build({stdin:{contents:"export * from './src/publication-model';export * from './src/publication-background';export {makeBackup} from './src/backup';",resolveDir:process.cwd()},bundle:true,format:'esm',write:false});
+const api=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+for(const endpoint of ['http://example.com','https://user:pass@example.com','https://example.com/?secret=x','file:///x','javascript:alert(1)','https://example.com/#key'])assert.throws(()=>api.normalizeEndpoint(endpoint));
+assert.equal(api.normalizeEndpoint(' https://example.com/api/ '),'https://example.com/api');assert.equal(api.normalizeEndpoint('http://127.0.0.1:8787/'),'http://127.0.0.1:8787');assert.equal(api.endpointPermission('https://example.com:9443/api'),'https://example.com/*');
+const data={'yte:publication-settings:v1':{endpoint:'https://example.com',enabled:true}};let allowed=false,requests=0;
+globalThis.chrome={permissions:{contains:async()=>allowed},storage:{local:{get:async key=>({[key]:data[key]}),set:async values=>Object.assign(data,values)}}};
+globalThis.fetch=async()=>{requests++;return new Response(JSON.stringify({error:'No publication.',revision:2}),{status:404});};
+for(const type of ['PUBLICATION_SETTINGS','PUBLICATION_CONFIGURE','PUBLICATION_CHALLENGE','PUBLICATION_PROOF','PUBLICATION_PUBLISH','PUBLICATION_DELETE'])await assert.rejects(api.publicationRequest({type,videoId:'abcdefghijk'},false),/редактора/);
+await assert.rejects(api.publicationRequest({type:'PUBLICATION_READ',videoId:'abcdefghijk'},false),/Разреши/);assert.equal(requests,0);
+allowed=true;assert.deepEqual(await api.publicationRequest({type:'PUBLICATION_READ',videoId:'abcdefghijk'},false),{publication:null,revision:2});assert.equal(requests,1);
+data['yte:publication-settings:v1'].enabled=false;await assert.rejects(api.publicationRequest({type:'PUBLICATION_READ',videoId:'abcdefghijk'},false),/выключен/);assert.equal(requests,1);
+data['yte:author-token:v1:https://example.com:abcdefghijk']={token:'SECRET',marker:'MARKER'};const backup=api.makeBackup(data);assert.equal(Object.keys(backup.entries).length,0);
+allowed=false;data['yte:publication-settings:v1']={broken:true};await api.publicationRequest({type:'PUBLICATION_CONFIGURE',settings:{endpoint:'https://example.com',enabled:false}},true);assert.equal(data['yte:publication-settings:v1'].enabled,false);
+console.log('PASS: endpoint restrictions, optional permission enforcement, content cannot perform author actions, disabled service sends no requests, deletion revision and secret exclusion from backup.');

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+const bundle=await build({stdin:{contents:"export * from './src/time';export * from './src/localization';export * from './src/media-tracks';export * from './src/notes';",resolveDir:process.cwd()},bundle:true,format:'esm',write:false});
+const api=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+assert.equal(api.parsePreciseTime('1:30.250'),90.25);assert.equal(api.parsePreciseTime('1:30,125'),90.125);assert.equal(api.parsePreciseTime('1:60.1'),null);assert.equal(api.parsePreciseTime('1.2345'),null);assert.equal(api.parseTime('1:30.250'),null);
+const settings={...api.defaultLanguageSettings,media:{audio:'pt-br',subtitles:'off',channels:{'/@DEMO':{audio:'en'}}}};
+const safe=api.validateLanguageSettings(settings);assert.equal(safe.media.audio,'pt-BR');assert.equal(safe.media.channels['/@demo'].audio,'en');assert.throws(()=>api.validateLanguageSettings({...settings,media:{...settings.media,audio:'off'}}));
+assert.equal(api.validateLanguageSettings(api.defaultLanguageSettings).media,undefined);
+const note={id:'n',videoId:'abcdefghijk',time:12,end:24,body:'<plain> & текст',createdAt:1,updatedAt:1};const text=api.notesPlainText(note.videoId,[note]);assert.ok(text.includes('0:12–0:24'));assert.ok(text.includes('<plain> & текст'));assert.ok(text.includes('&t=12s'));assert.ok(text.includes('\r\n'));
+globalThis.location={href:'https://www.youtube.com/watch?v=abcdefghijk'};
+const subtitles=[{kind:'subtitles',language:'ru',mode:'showing'},{kind:'captions',language:'en',mode:'disabled'},{kind:'metadata',language:'',mode:'hidden'}];const audio=[{id:'ru',language:'ru',label:'Русский',enabled:true},{id:'en',language:'en',label:'English',enabled:false}];
+let video={textTracks:subtitles,audioTracks:audio,readyState:4,duration:60,currentTime:2,playbackRate:1,paused:true};
+globalThis.document={querySelector(selector){if(selector.includes('video.html5-main-video'))return video;return null;}};
+const snapshot=api.readMediaTracks();assert.equal(snapshot.subtitles.length,2);api.selectSubtitle(snapshot,subtitles[1]);assert.equal(subtitles[0].mode,'disabled');assert.equal(subtitles[1].mode,'showing');assert.equal(subtitles[2].mode,'hidden');api.selectSubtitle(snapshot,null);assert.ok(subtitles.slice(0,2).every(track=>track.mode==='disabled'));
+api.selectAudio(snapshot,audio[1]);assert.equal(audio[0].enabled,false);assert.equal(audio[1].enabled,true);
+video={...video};assert.throws(()=>api.selectAudio(snapshot,audio[0]));assert.throws(()=>api.selectSubtitle(snapshot,subtitles[0]));
+console.log('PASS: v16 precise time, legacy integer time, media preference validation, plain-text export, independent track selection and stale-player rejection.');

@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { build } from 'esbuild';
+
+const result = await build({ stdin: { contents: "export * from './src/notes'; export * from './src/range-loop';", resolveDir: process.cwd() }, bundle: true, format: 'esm', write: false });
+const { validateRange, isVideoNote, notesMarkdown, saveNote, loadNotes } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`);
+const range = { videoId: 'abcdefghijk', start: 10, end: 20 };
+assert.equal(validateRange(range, 180), null);
+assert.equal(validateRange({ ...range, end: 180 }, 180), null);
+for (const invalid of [{ start: -1 }, { end: 10 }, { end: 10.5 }, { end: 181 }, { start: NaN }, { end: Infinity }, { videoId: 'bad' }]) assert.ok(validateRange({ ...range, ...invalid }, 180));
+const note = { id: 'note-1', videoId: 'abcdefghijk', time: 90, body: 'Важная мысль\n<script>bad()</script>', createdAt: 1, updatedAt: 2 };
+assert.equal(isVideoNote(note), true);
+assert.equal(isVideoNote({ ...note, body: '  ' }), false);
+assert.equal(isVideoNote({ ...note, body: 'x'.repeat(4001) }), false);
+assert.equal(isVideoNote({ ...note, time: Infinity }), false);
+const md = notesMarkdown(note.videoId, [note]);
+assert.ok(md.includes('&t=90s'));
+assert.ok(md.includes('1:30'));
+assert.ok(md.includes('&lt;script&gt;'));
+assert.ok(!md.includes('<script>'));
+const stored = {};
+globalThis.chrome = { storage: { local: { set: async values => Object.assign(stored, values), get: async () => structuredClone(stored) } } };
+await Promise.all([saveNote(note), saveNote({ ...note, id: 'note-2', time: 20 }), saveNote({ ...note, id: 'other-video', videoId: 'lmnopqrstuv' })]);
+assert.deepEqual((await loadNotes(note.videoId)).map(item => item.id), ['note-2', 'note-1']);
+assert.equal(Object.keys(stored).length, 3);
+console.log('PASS: границы A–B, некорректные значения, валидация заметок, безопасный Markdown, раздельные записи и видео.');

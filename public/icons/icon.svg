@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>YT Enhance+ — chapters and appearance</title>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#211832"/>
+  <path d="M35 36v56M35 64h43M35 92h60" fill="none" stroke="#bca5ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="35" cy="36" r="10" fill="#a855f7"/>
+  <circle cx="78" cy="64" r="10" fill="#22d3ee"/>
+  <path d="m88 82 18 10-18 10z" fill="#f4f0fa"/>
+</svg>

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+store-output/
+release/
+.tools/
+test-results/
+*.log
+server/generated/
+server/data/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+sites/

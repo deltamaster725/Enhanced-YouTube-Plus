@@ -1,0 +1,21 @@
+import { build } from 'esbuild';
+import assert from 'node:assert/strict';
+const bundle = await build({ entryPoints: ['src/appearance.ts'], bundle: true, format: 'esm', write: false });
+const { validateSkin, validateAppearance, defaultSkin, defaultAppearance, skinStyles } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+assert.deepEqual(validateSkin(defaultSkin), defaultSkin);
+assert.deepEqual(validateAppearance(defaultAppearance), defaultAppearance);
+for (const css of ['@import "evil.css";', '.panel{background:url(https://example.com)}', '.panel{background:u/**/rl(x)}', '.x{background:u\\72l(x)}', '.x{background:image-set("remote.png" 1x)}', '@font-face{src:local(x)}']) assert.throws(() => validateSkin({ ...defaultSkin, css }));
+assert.ok(validateSkin({ ...defaultSkin, css: '.panel { display: grid; border: 2px solid #a855f7; } @media (max-width:600px){.panel{width:90vw}}' }).css.includes('grid'));
+assert.throws(() => validateSkin({ ...defaultSkin, colors: { ...defaultSkin.colors, accent: 'red; color:green' } }));
+assert.throws(() => validateSkin({ ...defaultSkin, layout: { ...defaultSkin.layout, scale: 10 } }));
+assert.throws(() => validateSkin({ ...defaultSkin, assets: { panel: 'https://example.com/x.png' } }));
+assert.throws(() => validateSkin({ ...defaultSkin, assets: { panel: 'data:image/png;base64,PHNjcmlwdD4=' } }));
+assert.ok(skinStyles({ ...defaultAppearance, skin: { ...defaultSkin, colors: { ...defaultSkin.colors, accent: '#000000' } } }).includes('color:#ffffff'));
+console.log('PASS: UI package validation, custom CSS, external-resource rejection, data images, bounds and contrast.');
+
+assert.equal(validateAppearance({...defaultAppearance,tools:{bookmarks:false,notes:true,range:true,creator:false,metadata:true}}).tools.bookmarks,false);
+assert.throws(()=>validateAppearance({...defaultAppearance,tools:{bookmarks:'no'}}));
+const legacyGlass=validateAppearance({...defaultAppearance,profile:'Glass',skin:defaultSkin});assert.equal(legacyGlass.profile,'Custom');assert.ok(skinStyles(legacyGlass).includes('blur(18px)'));
+assert.ok(!skinStyles({...legacyGlass,reduceEffects:true}).includes('blur(18px)'));
+assert.ok(skinStyles({...defaultAppearance,skin:{...defaultAppearance.skin,colors:{...defaultAppearance.skin.colors,text:'#000000',surface:'#000000'}}}).includes('.launcher{background:#000000;color:#ffffff'));
+console.log('PASS: tool visibility validation, legacy Glass migration, reduced effects and readable low-contrast launcher.');
