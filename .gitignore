@@ -13,3 +13,16 @@ server/data/
 *.pem
 *.key
 sites/
+
+# Private project instructions and release preparation notes
+docs/*SPEC*.md
+docs/STORE-*.md
+docs/IMPLEMENTATION.md
+docs/COMPATIBILITY.md
+docs/TEST-CHECKLIST.md
+store/PROJECT-STATUS.json
+store/*PREPARATION.md
+store/DASHBOARD-DISCLOSURES.md
+store/REVIEWER-NOTES.md
+store/PUBLIC-PAGES.md
+store/ASSETS.md

@@ -39,8 +39,7 @@ try {
             if ($entryHash -ne (Get-FileHash -LiteralPath $sourcePath -Algorithm SHA256).Hash) { throw "Archive differs: $($entry.FullName)" }
         }
     } finally { $zip.Dispose() }
-    foreach ($name in @('listing.ru.json','REVIEWER-NOTES.md','DASHBOARD-DISCLOSURES.md','ASSETS.md','PUBLIC-PAGES.md')) { Copy-Item -LiteralPath (Join-Path $workspaceRoot "store/$name") -Destination $materials }
-    if ($channel -eq 'chrome') { Copy-Item -LiteralPath store/CHROME-PREPARATION.md -Destination $materials }
+    foreach ($name in @('listing.ru.json')) { Copy-Item -LiteralPath (Join-Path $workspaceRoot "store/$name") -Destination $materials }
     & node scripts/check-store-assets.mjs
     if ($LASTEXITCODE -ne 0) { throw 'Store assets audit failed.' }
     $assets = Get-Content -LiteralPath store/assets/manifest.json -Raw | ConvertFrom-Json

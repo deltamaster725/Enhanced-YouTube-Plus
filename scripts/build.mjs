@@ -18,9 +18,4 @@ await copyFile('docs/LOCALIZATION.md', 'dist/LOCALIZATION.md');
 
 await copyFile('docs/PUBLICATION-SERVER.md','dist/PUBLICATION-SERVER.md');
 
-await copyFile('docs/COMPATIBILITY.md','dist/COMPATIBILITY.md');
-await copyFile('docs/IMPLEMENTATION.md','dist/IMPLEMENTATION.md');
 // User package gets the current compatibility/status summary, not the internal historical log.
-await copyFile('docs/COMPATIBILITY.md','dist/STATUS.md');
-await copyFile('docs/SPEC-2026-11-27.md','dist/SPEC-2026-11-27.md');
-await copyFile('docs/TEST-CHECKLIST.md','dist/TEST-CHECKLIST.md');
