@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+const calls=[];let reply={ok:true,version:'1.0.0'},missing=false,deny=false;
+globalThis.chrome={runtime:{getManifest:()=>({version:'1.0.0',content_scripts:[{matches:['https://www.youtube.com/*','https://youtube.com/*','https://studio.youtube.com/*']}]})},tabs:{sendMessage:async(...args)=>{calls.push(['message',...args]);if(missing){missing=false;throw Error('No receiver');}return reply;}},scripting:{executeScript:async options=>{calls.push(['inject',options]);if(deny)throw Error('Access denied');}}};
+const output=await build({entryPoints:['src/activation.ts'],bundle:true,format:'esm',write:false});
+const {connectYouTube,supportedYouTube}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+assert.equal(supportedYouTube('https://www.youtube.com/watch?v=test'),true);
+for(const url of ['https://youtube.com.evil.test/','http://www.youtube.com/','https://m.youtube.com/','https://example.com/'])assert.equal(supportedYouTube(url),false);
+assert.deepEqual(await connectYouTube({id:1,url:'https://www.youtube.com/'}),{needsReload:false});assert.equal(calls.filter(c=>c[0]==='inject').length,0);
+reply={ok:true,version:'0.18.0'};assert.deepEqual(await connectYouTube({id:1,url:'https://www.youtube.com/'}),{needsReload:true});assert.equal(calls.filter(c=>c[0]==='inject').length,0);
+reply={ok:true,version:'1.0.0'};missing=true;calls.length=0;await connectYouTube({id:2,url:'https://www.youtube.com/'});assert.deepEqual(calls.filter(c=>c[0]==='inject').map(c=>c[1].files),[['preview-main.js'],['content.js']]);
+missing=true;calls.length=0;await connectYouTube({id:3,url:'https://studio.youtube.com/'});assert.deepEqual(calls.filter(c=>c[0]==='inject').map(c=>c[1].files),[['content.js']]);
+missing=true;deny=true;await assert.rejects(connectYouTube({id:4,url:'https://www.youtube.com/'}),/Access denied/);
+await assert.rejects(connectYouTube({id:5,url:'https://example.com/'}));
+console.log('PASS: supported sites, ready tab, old version preserves page, first attachment, Studio, denied access.');
