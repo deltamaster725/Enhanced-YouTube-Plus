@@ -30,3 +30,8 @@ store/ASSETS.md
 # Store media and capture evidence stay local
 store/assets/*.png
 store/assets/manifest.json
+
+# Cloudflare local credentials and runtime state
+.dev.vars
+.dev.vars.*
+.wrangler/
