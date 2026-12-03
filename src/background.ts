@@ -1,3 +1,4 @@
+import {packagedInterfaceCatalog} from './interface-catalog';
 export {};
 import { backupRequest } from './backup-vault';
 import {publicationRequest} from './publication-background';
@@ -11,6 +12,7 @@ let registryQueue=Promise.resolve();
 let ambientNoticeQueue:Promise<unknown>=Promise.resolve();
 const registryKey='yte:open-videos';
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  if(message?.type==='INTERFACE_CATALOG'){if(sender.id!==chrome.runtime.id||typeof message.language!=='string'){respond({ok:false});return;}void packagedInterfaceCatalog(message.language).then(catalog=>respond({ok:true,catalog}),()=>respond({ok:false}));return true;}
   if(message?.type==='STARTUP_DISMISS'){if(sender.id!==chrome.runtime.id){respond({ok:false});return;}void installationReady.then(dismissWelcome).then(()=>respond({ok:true}),()=>respond({ok:false,error:'Не удалось сохранить выбор.'}));return true;}
   if(typeof message?.type==='string'&&(message.type.startsWith('APPEARANCE_RECOVERY_')||['APPEARANCE_APPLY','APPEARANCE_RESET','APPEARANCE_UNDO'].includes(message.type))){if(sender.id!==chrome.runtime.id){respond({ok:false});return;}void appearanceRecoveryRequest(message).then(respond,reason=>respond({ok:false,error:(reason as Error).message}));return true;}
   if(typeof message?.type==='string'&&message.type.startsWith('ONBOARDING_')){if(sender.id!==chrome.runtime.id){respond({ok:false});return;}void installationReady.then(()=>onboardingRequest(message,sender.tab?.id)).then(respond,reason=>respond({ok:false,error:(reason as Error).message}));return true;}

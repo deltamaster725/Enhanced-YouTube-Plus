@@ -253,3 +253,6 @@ select,textarea{font:inherit;color:var(--yte-text,#edf0f9);background:var(--yte-
 .contrast-warning{border:1px solid #f5bc6266;border-radius:9px;background:#f5bc6212;padding:10px 12px;font-size:12px}.contrast-warning p{margin:6px 0}.contrast-ok{font-size:12px;color:#94d9bc}
 .comment-chapters-option{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}.comment-chapters-option label{min-width:0}
 .setup-invitation{width:350px;max-width:calc(100vw - 32px);padding:16px;margin-bottom:12px;border:1px solid #8598c955;border-radius:14px;background:#151923;color:#edf0f9;box-shadow:0 8px 30px #0005}.setup-invitation p{font-size:13px;line-height:1.5;color:#b7c1d8}.setup-invitation button{padding:8px 12px;border:1px solid #8598c966;border-radius:8px;background:#ffffff0b}.setup-invitation button:focus-visible{outline:3px solid #b8c5ff;outline-offset:3px}:host([data-yte-fullscreen=true]) .setup-invitation{display:none}
+
+/* Keep chronological controls stable in right-to-left interface languages. */
+input[inputmode="decimal"],input[inputmode="numeric"],input[type="number"],.timestamp{direction:ltr;unicode-bidi:isolate}

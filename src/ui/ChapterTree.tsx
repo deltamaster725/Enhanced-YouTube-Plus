@@ -1,4 +1,5 @@
-import { memo,useCallback,useEffect,useRef,useState } from 'react';
+import {t,interfaceLocaleSnapshot,subscribeInterfaceLocale} from '../interface-locale';
+import { memo,useCallback,useEffect,useRef,useState ,useSyncExternalStore} from 'react';
 import {useNavigationSettings} from '../navigation-settings';
 import { activeChapter, findChapterRange, type Chapter } from '../chapters';
 import { formatTime } from '../time';
@@ -6,16 +7,17 @@ import { FocusTimeline } from './FocusTimeline';
 
 
 const ChapterRow=memo(function ChapterRow({chapter,end,depth,expanded,disabled,showTimeline,active,progress,inside,elapsed,onSeek,onToggle,onFocus}:{chapter:Chapter;end:number;depth:number;expanded:boolean;disabled:boolean;showTimeline:boolean;active:boolean;progress:number;inside:boolean;elapsed:number;onSeek:(time:number)=>void;onToggle:(id:string,value:boolean)=>void;onFocus:(id:string)=>void}){
+ useSyncExternalStore(subscribeInterfaceLocale,interfaceLocaleSnapshot);
  const finite=Number.isFinite(end)&&end>chapter.start;
- return <>        <div className="chapter-row" style={{ paddingLeft: depth * 12 }}>
-          {chapter.children.length ? <button className="tree-toggle" aria-label={`${expanded ? 'Свернуть' : 'Раскрыть'} ${chapter.title}`} aria-expanded={expanded} onClick={() => onToggle(chapter.id,!expanded)}>{expanded ? '⌄' : '›'}</button> : <span className="tree-spacer" />}
-          <button className="chapter-jump" disabled={disabled} aria-current={active ? 'true' : undefined} onClick={() => onSeek(chapter.start)} title={chapter.start>=end?`${chapter.title} — за пределами текущей длительности видео`:chapter.title}>
+ return <>        <div className="chapter-row" style={{ paddingInlineStart: depth * 12 }}>
+          {chapter.children.length ? <button className="tree-toggle" aria-label={t("{value0} {value1}",{value0:String(expanded ? t('Свернуть') : t('Раскрыть')),value1:String(chapter.title)})} aria-expanded={expanded} onClick={() => onToggle(chapter.id,!expanded)}>{expanded ? '⌄' : '›'}</button> : <span className="tree-spacer" />}
+          <button className="chapter-jump" disabled={disabled} aria-current={active ? 'true' : undefined} onClick={() => onSeek(chapter.start)} title={chapter.start>=end?t("{value0} — за пределами текущей длительности видео",{value0:String(chapter.title)}):chapter.title}>
             <span className="timestamp">{formatTime(chapter.start)}</span><span className="chapter-title">{chapter.title}</span>
           </button>
-          {showTimeline && Number.isFinite(end) && end > chapter.start && <button className="chapter-focus" aria-label={`Масштабировать главу ${chapter.title}`} title="Focus Zoom — масштабировать главу" onClick={() => onFocus(chapter.id)}>⤢</button>}
+          {showTimeline && Number.isFinite(end) && end > chapter.start && <button className="chapter-focus" aria-label={t("Масштабировать главу {value0}",{value0:String(chapter.title)})} title={t("Focus Zoom — масштабировать главу")} onClick={() => onFocus(chapter.id)}>⤢</button>}
         </div>
-        {inside&&<div className="chapter-progress" role="progressbar" aria-label={`Позиция в главе ${chapter.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-valuetext={`${Math.round(progress)}% · ${formatTime(elapsed)} из ${formatTime(end-chapter.start)}`}><span style={{width:`${progress}%`}}/></div>}
-        <details className="chapter-description"><summary>{chapter.start>=end?'За пределами текущей длительности видео':finite?`${formatTime(chapter.start)}–${formatTime(end)} · ${formatTime(end-chapter.start)}`:'Подробнее о главе'}</summary>{chapter.description&&<p>{chapter.description}</p>}{finite&&<p className="helper">Начало {formatTime(chapter.start)}, конец {formatTime(end)}. Длительность {formatTime(end-chapter.start)}. Позиция воспроизведения: {Math.round(progress)}%.</p>}</details>
+        {inside&&<div className="chapter-progress" role="progressbar" aria-label={t("Позиция в главе {value0}",{value0:String(chapter.title)})} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-valuetext={t("{value0}% · {value1} из {value2}",{value0:String(Math.round(progress)),value1:String(formatTime(elapsed)),value2:String(formatTime(end-chapter.start))})}><span style={{width:`${progress}%`}}/></div>}
+        <details className="chapter-description"><summary>{chapter.start>=end?t('За пределами текущей длительности видео'):finite?`${formatTime(chapter.start)}–${formatTime(end)} · ${formatTime(end-chapter.start)}`:t('Подробнее о главе')}</summary>{chapter.description&&<p>{chapter.description}</p>}{finite&&<p className="helper">{t("Начало ")}{formatTime(chapter.start)}{t(", конец ")}{formatTime(end)}{t(". Длительность ")}{formatTime(end-chapter.start)}{t(". Позиция воспроизведения: ")}{Math.round(progress)}%.</p>}</details>
 </>;
 });
 
@@ -52,12 +54,12 @@ export function ChapterTree({ chapters, time, duration, onSeek, disabled = false
   }
   return <div className="chapter-tree">
     {chapters.length > 0 && showTimeline && <FocusTimeline chapters={chapters} focus={focus} time={time} duration={duration} onSeek={onSeek} onFocus={id => { setFocusId(id); setQuery(''); }} disabled={disabled} />}
-    <div className="tree-toolbar"><h3>Главы</h3><button className="text-button" aria-expanded={searchOpen} onClick={() => { setSearchOpen(value => !value); setQuery(''); }}>Поиск</button></div>
+    <div className="tree-toolbar"><h3>{t("Главы")}</h3><button className="text-button" aria-expanded={searchOpen} onClick={() => { setSearchOpen(value => !value); setQuery(''); }}>{t("Поиск")}</button></div>
     {searchOpen && <>
-    <label className="sr-only" htmlFor="yte-chapter-search">Поиск по главам</label>
-    <input id="yte-chapter-search" placeholder="Найти тему в видео…" value={query} onChange={event => setQuery(event.target.value)} />
+    <label className="sr-only" htmlFor="yte-chapter-search">{t("Поиск по главам")}</label>
+    <input id="yte-chapter-search" placeholder={t("Найти тему в видео…")} value={query} onChange={event => setQuery(event.target.value)} />
     </>}
-    {chapters.length ? render(visible, focus?.end ?? (duration || Infinity)) : <p className="helper">Глав пока нет. Открой редактор или загрузи главы из описания.</p>}
-    {query && !visible.some(matches) && <p className="helper">Ничего не найдено в выбранном диапазоне.</p>}
+    {chapters.length ? render(visible, focus?.end ?? (duration || Infinity)) : <p className="helper">{t("Глав пока нет. Открой редактор или загрузи главы из описания.")}</p>}
+    {query && !visible.some(matches) && <p className="helper">{t("Ничего не найдено в выбранном диапазоне.")}</p>}
   </div>;
 }

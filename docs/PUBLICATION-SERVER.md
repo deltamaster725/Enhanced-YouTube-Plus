@@ -1,60 +1,51 @@
-# Сервер публикаций — текущий этап
+# Shared author project API
 
-Рабочий HTTP API и SQLite-хранилище подключены к редактору и получению разметки расширением в версии для разработки. Магазинный профиль не принимает произвольный адрес сервера. Для самостоятельного размещения нужна отдельная сборка разработчика. Публичный сервис не развёрнут; серверный код запускается отдельно от ZIP расширения.
+Version 2.0 uses Cloudflare Workers and D1. The distribution profile targets `https://enhanced-youtube-plus.enhancedyoutube.workers.dev`; users enable the service explicitly. Installing the extension does not require a server account or API key. Older 1.0 downloads remain local-only.
 
-## Запуск
+For your own deployment, follow [the Cloudflare guide](../server/cloudflare/README.md). A separate Node.js/SQLite backend remains available for development and self-hosting.
 
-Нужен Node.js 24 и зависимости проекта. Из корня:
+## Author verification
+
+`POST /v1/videos/{videoId}/challenge` returns a public `marker`, a separate private bearer `token`, and a 24-hour expiry. The author adds only the marker as its own line in that video's YouTube description. Never put the bearer token in the description or share it with another person.
+
+Each publication or deletion checks the description through the YouTube Data API. Public and unlisted videos are supported; private videos cannot be verified with the service's API key. Private projects remain available for local editing and JSON transfer. There is no client-side API key, extension account, or verification bypass.
+
+The extension stores author tokens locally, outside backups, and does not expose them to the YouTube page. The Worker stores token hashes. Both the token and its marker are bound to one video. The author can remove the description line after publishing; another write requires a valid token and the matching line in the description again.
+
+## Endpoints
+
+| Method and path | Behavior |
+| --- | --- |
+| `GET /health` | Checks the service and database connection. |
+| `POST /v1/videos/{videoId}/challenge` | Creates the author verification token and public marker. |
+| `GET /v1/videos/{videoId}` | Returns the public project with its revision and channel metadata. A missing or deleted publication returns 404 with the current revision. |
+| `PUT /v1/videos/{videoId}` | Publishes a validated project using author verification and the expected revision. |
+| `DELETE /v1/videos/{videoId}` | Removes public content while retaining a revision tombstone. |
+
+Writes require `Authorization: Bearer <token>` and `If-Match: <revision>`. Use revision 0 only for a video with no previous publication. Read the current revision before publishing. A conflict returns 409 and leaves the existing project intact; compare changes before trying again. Revisions advance atomically, including after deletion.
+
+A PUT uses `Content-Type: application/json` and a project object containing `schemaVersion: 1`, `videoId`, and `chapters` and/or `localization`. The server validates video IDs, timing, chapter structure, and visual elements. It serializes only approved author-project fields. Personal viewer notes, bookmarks, appearance settings, and unsaved editor changes are excluded. Request bodies are limited to 1 MiB.
+
+Common responses are 400 for invalid project data, 401 for a missing or expired token, 403 for a missing verification marker, 409 for a revision conflict, 413 for a large request, 415 for an unsupported content type, 428 for a missing revision, 429 for rate limiting, and 503 when verification is unavailable. Verification failures do not replace the saved project.
+
+## Extension behavior
+
+Viewers can enable the configured service directly in the panel's author-project section. The author editor also has connection settings. The browser requests access only to the configured endpoint. Requests begin after explicit opt-in; disabling the service works after host permission is revoked as well.
+
+Authors save their project, request a marker, add it to the description in YouTube Studio, read the current revision, and publish from the editor. Deletion is a separate action. A development build can use a custom HTTPS endpoint; localhost HTTP is permitted for development. Distribution builds use their compiled endpoint.
+
+Chapter priority is local project, shared project, description, then available YouTube sources. Local visual projects also take precedence. Shared documents do not overwrite saved local projects. Local tools remain available during service outages; a failed refresh may leave the last received project visible with an error message.
+
+The service receives requested video IDs and ordinary connection data, including IP addresses. Publishing makes the author project accessible by video ID. YouTube metadata is refreshed when required; expired proofs and stale channel metadata are cleaned periodically. See the [privacy page](https://seldom-skillful-bowling.tilda.ws/privacy).
+
+## Alternative Node.js backend
+
+From the repository root, with Node.js 24 and project dependencies installed:
 
 ```powershell
 node server/build.mjs
-$env:YOUTUBE_API_KEY = '<серверный ключ YouTube Data API v3>'
+$env:YOUTUBE_API_KEY = '<server-side YouTube Data API v3 key>'
 node server/start.mjs
 ```
 
-По умолчанию сервер слушает `127.0.0.1:8787`. Переменные `HOST`, `PORT`, `YTE_DATABASE` позволяют изменить адрес и файл базы. Для внешнего доступа нужен HTTPS reverse proxy, ограничение запросов и размера тела на нём. Не публикуй API-ключ в расширении или репозитории. SQLite находится в `server/data/publications.sqlite`; при резервном копировании работающей базы используй SQLite backup либо останови сервер и скопируй базу вместе с WAL/SHM. Запускай один процесс сервиса; встроенный лимит запросов действует в памяти процесса.
-
-Сервер использует фиксированный официальный endpoint Google. Нет параметра для произвольного адреса проверки или режима обхода подтверждения. Для тестов поставщик метаданных внедряется программно; CLI всегда требует настоящий API-ключ.
-
-## Подтверждение прав
-
-`POST /v1/videos/{videoId}/challenge` возвращает публичную строку `marker`, отдельный секрет `token` и срок действия 24 часа. Автор помещает строку отдельной строкой в описание именно этого видео. Секрет хранится клиентом и в описание не вставляется. В базе хранится только SHA-256 секрета.
-
-Перед каждой записью или удалением сервер читает описание через YouTube Data API и требует точное совпадение строки. Подтверждается возможность редактирования описания ролика, а не юридическое авторство. Удаление строки лишает токен возможности новых записей. Уже опубликованная разметка остаётся доступной до явного удаления. Истёкший токен требует нового подтверждения. Недоступность YouTube ничего не меняет в сохранённой публикации. Приватные видео, описание которых недоступно серверному API-ключу, этим способом подтвердить нельзя.
-
-## API v1
-
-- `GET /health` — доступность и версия API.
-- `POST /v1/videos/{id}/challenge` — код подтверждения и секрет.
-- `GET /v1/videos/{id}` — опубликованный проект, ревизия, channelId и время обновления. Отсутствие — 404 с текущей ревизией (включая ревизию удаления).
-- `PUT /v1/videos/{id}` — публикация: `Authorization: Bearer <token>`, `Content-Type: application/json`, `If-Match: <revision>`. Для первой записи ревизия 0.
-- `DELETE /v1/videos/{id}` — удаление с теми же секретом и ревизией.
-
-Тело PUT: `{schemaVersion:1, videoId, chapters:ChapterDocument|null, localization:LocalizationProject|null}`. Нужен хотя бы один документ. Сервер использует те же валидаторы, что редактор, проверяет ID и длительность из YouTube, сохраняет только главы и локализацию. Личные заметки, закладки, настройки и неизвестные поля в публикацию не попадают. Предельный размер HTTP JSON — 6 МБ; локализация имеет собственный лимит 4 МБ. Секреты и коды не возвращаются зрителю.
-
-Ревизии проверяются после сетевого запроса к YouTube: конкурирующая запись получает 409 вместо потери чужих изменений. Удаление оставляет ревизию без содержимого, поэтому устаревший редактор не может воскресить удалённый проект. Основные ошибки: 400 формат, 401 токен, 403 код не найден, 409 конфликт, 413 размер, 428 нужна ревизия, 429 лимит, 503 проверка недоступна.
-
-## Доказательства текущего этапа
-
-`node server/build.mjs` и `node scripts/test-publication.mjs` проверяют настоящий HTTP сервер и файл SQLite: запись/чтение, перезапуск, конкуренцию, удаление, истечение и отзыв подтверждения, недоступность проверяющего сервиса, ограничения длительности и исключение личных полей. Метаданные YouTube в этом прогоне контролируемые; настоящая проверка описания на канале ещё не выполнена. Endpoint и поля сверены с [официальным videos.list](https://developers.google.com/youtube/data/reference/rest/v3/videos/list).
-
-## Подключение в версии для разработки
-
-В редакторе раскрой «Публикация через сервер» → «Подключение сервиса». Введи URL API, включи получение разметки и сохрани. Браузер запросит доступ к указанному сайту. HTTPS обязателен, кроме localhost/127.0.0.1 для разработки. До включения запросы к API не выполняются. После включения сервис получает сетевой адрес и ID просматриваемого видео.
-
-Сохрани главы и локализацию в своих редакторах. Получи код, добавь его отдельной строкой в описание видео через Studio. Проверь текущую ревизию и нажми «Опубликовать сохранённый проект». После конфликта сверяй изменения: повторная проверка ревизии разрешает заменить публикацию своим локальным проектом. Для удаления есть отдельный раскрываемый раздел. Несохранённые правки не отправляются.
-
-Зрителю достаточно подключить тот же URL. Опубликованные главы и локализация загружаются при открытии видео, если соответствующие модули включены. В настройках зрителя → «Разметка автора из сервиса» доступна ручная проверка обновлений. Приоритет глав: локальные → серверные → описание → доступный список YouTube. У локализации также приоритет локальной версии. Полученные документы не записываются поверх локальных проектов. При недоступности сервиса остаются локальные источники.
-
-Коды авторского доступа хранятся локально, не передаются странице YouTube и не включаются в backup. Настройки подключения также не переносятся через backup: новое устройство подключается явно. Разрешение доступа проверяется перед сетью. Авторские операции принимаются только от страниц расширения. Выключение сервиса работает и после отзыва разрешения.
-
-
-## Обновление без сброса просмотра
-
-Ручное обновление не убирает текущую разметку во время ожидания API. Если сервер вернул ту же публикацию, сохраняются слой плеера и зум. При временной ошибке сети последняя версия остаётся в памяти текущей страницы; статус явно сообщает, что обновление не удалось. После закрытия/перезагрузки страницы это не является постоянной офлайн-копией. Ответ 404 очищает серверную версию. Смена видео/адреса сервиса и отключение сервиса также очищают её. Локальные проекты по-прежнему имеют приоритет.
-
-## Жизненный цикл API-метаданных
-
-В SQLite добавлено metadataUpdated с миграцией предыдущей схемы. Полученный через API ID канала хранится до 29 дней: при запуске и периодическом обслуживании просроченное значение очищается; чтение устаревшей публикации требует обновления через официальный поставщик метаданных. Параллельные запросы используют один текущий запрос обновления. При недоступности API возвращается 503, авторские главы и локализация остаются в базе. Обновление ID канала не меняет ревизию и время авторской публикации. Конкурирующая запись/удаление повторно учитывается после ожидания API. Удалённая публикация не хранит ID канала; сохраняются введённый ID видео, ревизия и время удаления.
-
-Просроченные секреты подтверждения также убираются при обслуживании. Периодическая очистка работает только при запущенном процессе; выключенные экземпляры, архивные базы, WAL и резервные копии требуют процедур оператора. Эти изменения закрывают конкретную техническую проблему сроков метаданных, но не являются подтверждением соответствия всем правилам YouTube API.
+The default listener is `127.0.0.1:8787`. `HOST`, `PORT`, and `YTE_DATABASE` configure the listener and SQLite path. For external access, provide HTTPS, request limits, and body-size limits at the reverse proxy. Keep API keys outside the repository and extension. Run one Node.js service process; its built-in rate limiter is process-local. Back up a running database using SQLite backup, or stop the service before copying the database and its WAL/SHM files.

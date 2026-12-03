@@ -1,3 +1,4 @@
+import {t} from '../interface-locale';
 import {useEffect,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useVideoRuntime} from '../video-runtime';
@@ -10,5 +11,5 @@ export function AmbientNotice({shadow,enabled}:{shadow:ShadowRoot;enabled:boolea
   void chrome.storage.local.get('yte:onboarding:v1').then(data=>{const completed=data['yte:onboarding:v1'] as {viewer?:boolean}|undefined;if(completed?.viewer)void claim();}).catch(()=>{});chrome.storage.onChanged.addListener(changed);
   return()=>{disposed=true;clearTimeout(timer);chrome.storage.onChanged.removeListener(changed);setVisible(false);};
  },[enabled,player.videoId]);
- return visible?createPortal(<aside className="ambient-notice" role="status"><button aria-label="Закрыть уведомление о подсветке" onClick={()=>setVisible(false)}>×</button><strong>Фоновая подсветка YouTube отключена</strong><p>Этот эффект может конфликтовать с пользовательским оформлением Enhanced YouTube+. Мы отключили его, чтобы выбранная тема отображалась корректно.</p><small>Настройка YouTube не меняется. При отключении нашей темы ограничение снимается.</small></aside>,shadow):null;
+ return visible?createPortal(<aside className="ambient-notice" role="status"><button aria-label={t("Закрыть уведомление о подсветке")} onClick={()=>setVisible(false)}>×</button><strong>{t("Фоновая подсветка YouTube отключена")}</strong><p>{t("Этот эффект может конфликтовать с пользовательским оформлением Enhanced YouTube+. Мы отключили его, чтобы выбранная тема отображалась корректно.")}</p><small>{t("Настройка YouTube не меняется. При отключении нашей темы ограничение снимается.")}</small></aside>,shadow):null;
 }

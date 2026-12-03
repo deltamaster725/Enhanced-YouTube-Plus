@@ -1,3 +1,6 @@
+import {t} from './interface-locale';
+import {useInterfaceLocale} from './ui/InterfaceLanguagePicker';
+import {languageDirection} from './interface-language';
 import { useModules } from './modules';
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
@@ -23,10 +26,10 @@ function BookmarkMarks({videoId,start,end}:{videoId:string;start:number;end:numb
     return()=>{disposed=true;revision++;stop();};
   },[videoId]);
   const span=Math.max(.001,end-start);
-  return <div className="pt-bookmarks" aria-label="Закладки на полосе">{items.filter(item=>item.time<=end&&(item.end??item.time)>=start).map(item=>{
+  return <div className="pt-bookmarks" aria-label={t("Закладки на полосе")}>{items.filter(item=>item.time<=end&&(item.end??item.time)>=start).map(item=>{
     const left=Math.max(start,item.time),right=Math.min(end,item.end??item.time);
     const label=`${item.title} · ${formatTime(item.time)}${item.end?`–${formatTime(item.end)}`:''}${item.description?` · ${item.description}`:''}`;
-    return <button key={item.id} className={`pt-bookmark ${item.end?'pt-bookmark-range':''}`} style={{left:`${(left-start)/span*100}%`,...(item.end?{width:`${Math.max(0,(right-left)/span*100)}%`}:{})}} title={label} aria-label={`Закладка: ${label}`} onPointerDown={event=>event.stopPropagation()} onDoubleClick={event=>event.stopPropagation()} onClick={event=>{event.stopPropagation();seekTo(left);}}><span aria-hidden="true">◆</span></button>;
+    return <button key={item.id} className={`pt-bookmark ${item.end?'pt-bookmark-range':''}`} style={{left:`${(left-start)/span*100}%`,...(item.end?{width:`${Math.max(0,(right-left)/span*100)}%`}:{})}} title={label} aria-label={t("Закладка: {value0}",{value0:label})} onPointerDown={event=>event.stopPropagation()} onDoubleClick={event=>event.stopPropagation()} onClick={event=>{event.stopPropagation();seekTo(left);}}><span aria-hidden="true">◆</span></button>;
   })}</div>;
 }
 
@@ -36,6 +39,7 @@ function split(chapters: Chapter[], start: number, end: number, depth: number): 
 }
 
 function Timeline() {
+  const locale=useInterfaceLocale();
   const navigation=useNavigationSettings();const [settingsError,setSettingsError]=useState('');
   const { player, chapters } = useVideoRuntime();
   const nativePreview=useNativeFramePreview(player.duration);
@@ -74,7 +78,7 @@ function Timeline() {
   const lowerLayer=useLowerZoomLayer(navigation.zoomMode==='lower'&&Boolean(hover)&&!menu);
   const subchapters=useMemo(()=>flatten(nodes).filter(node=>node.depth===1&&node.chapter.start>=start&&node.chapter.start<end).map(node=>({...node,range:findChapterRange(chapters,node.chapter.id,player.duration)})),[chapters,focus?.chapter.id,start,end,structure]);
   const shownSubchapters=navigation.chapterMode==='collapsed'?[]:subchapters.filter(node=>navigation.chapterMode==='expanded'||(hover&&node.chapter.start>=hover.start&&node.chapter.start<hover.end)||focus);
-  function changeNavigation(patch:Partial<typeof navigation>){setSettingsError('');void saveNavigationSettings({...navigation,...patch}).catch(()=>setSettingsError('Не удалось сохранить вид навигации.'));}
+  function changeNavigation(patch:Partial<typeof navigation>){setSettingsError('');void saveNavigationSettings({...navigation,...patch}).catch(()=>setSettingsError(t('Не удалось сохранить вид навигации.')));}
   useEffect(()=>{
     const host=track.current?.getRootNode();const container=host instanceof ShadowRoot?host.host.parentElement:null;
     const native=container?.querySelector<HTMLElement>('.ytp-progress-bar');setNativeSeeking(Boolean(native)&&!view);
@@ -99,33 +103,33 @@ function Timeline() {
     seekTo(start + Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * span);
   }
   function branch(items: Chapter[], level = 0) {
-    return items.map(chapter => <div className="pt-branch" key={chapter.id} style={{ paddingLeft: level * 10 }}>
-      <button className="pt-chapter" disabled={chapter.start>=player.duration} title={chapter.start>=player.duration?'За пределами текущей длительности видео':chapter.description} onClick={() => { seekTo(chapter.start); setMenu(false); }}><span>{formatTime(chapter.start)}</span>{chapter.title}</button>
-      <button className="pt-zoom" disabled={chapter.start>=player.duration} aria-label={`На полоске: масштабировать ${chapter.title}`} title="Раскрыть на полосе" onClick={() => zoom(chapter.id)}>⤢</button>
-      {chapter.children.length > 0 && <details><summary>Подглавы · {chapter.children.length}</summary>{branch(chapter.children, level + 1)}</details>}
+    return items.map(chapter => <div className="pt-branch" key={chapter.id} style={{ paddingInlineStart: level * 10 }}>
+      <button className="pt-chapter" disabled={chapter.start>=player.duration} title={chapter.start>=player.duration?t('За пределами текущей длительности видео'):chapter.description} onClick={() => { seekTo(chapter.start); setMenu(false); }}><span>{formatTime(chapter.start)}</span>{chapter.title}</button>
+      <button className="pt-zoom" disabled={chapter.start>=player.duration} aria-label={t("На полоске: масштабировать {value0}",{value0:chapter.title})} title={t("Раскрыть на полосе")} onClick={() => zoom(chapter.id)}>⤢</button>
+      {chapter.children.length > 0 && <details><summary>{t("Подглавы · ")}{chapter.children.length}</summary>{branch(chapter.children, level + 1)}</details>}
     </div>);
   }
-  return <div className={`player-timeline ${menu ? 'pt-open' : ''} ${hover?'pt-hovered':''} ${nativeSeeking?'pt-native-seeking':''}`} data-ui="player-timeline"
+  return <div className={`player-timeline ${menu ? 'pt-open' : ''} ${hover?'pt-hovered':''} ${nativeSeeking?'pt-native-seeking':''}`} data-ui="player-timeline" lang={locale.language} dir={languageDirection(locale.language)}
     onMouseLeave={leaveHover} onMouseEnter={keepHover}
     onPointerDown={event=>event.stopPropagation()} onPointerUp={event=>event.stopPropagation()}
     onMouseDown={event => event.stopPropagation()} onMouseUp={event => event.stopPropagation()} onClick={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()} onMouseMove={event => event.stopPropagation()}
     onKeyDown={event => { event.stopPropagation(); if (event.key === 'Escape') setMenu(false); }} onKeyUp={event => event.stopPropagation()}>
     <style>{timelineStyles + skinStyles(appearance)}</style>
     {hover&&!menu&&navigation.zoomMode!=='focus'&&<HoverZoom range={hover} time={player.time} duration={player.duration} lower={navigation.zoomMode==='lower'} target={lowerLayer.target} position={lowerLayer.position} styles={timelineStyles+skinStyles(appearance)} onChapter={setHoverId} onPin={id=>{zoom(id);setHoverId(null);}} onKeep={keepHover} onLeave={leaveHover}/>}
-    <div className="pt-tools">{view && <button onClick={() => zoom(null)}>← Всё видео</button>}<button aria-label="Главы и масштаб на полоске" aria-expanded={menu} onClick={() => setMenu(value => !value)}>{view ? `${focus?.chapter.title || 'Масштаб'} · ×${(player.duration / span).toFixed(1)}` : chapters.length ? 'Главы ⌄' : 'Масштаб ⌄'}</button></div>
-    {menu && <section className="pt-menu" aria-label="Главы на полосе плеера">
-      <div className="pt-menu-header"><strong>{chapters.length ? 'Главы видео' : 'Навигация по видео'}</strong><button aria-label="Закрыть главы на полоске" onClick={() => setMenu(false)}>×</button></div>
-      <label className="pt-depth">Focus Zoom<select aria-label="Вариант Focus Zoom" value={navigation.zoomMode} onChange={event=>changeNavigation({zoomMode:event.target.value as ZoomMode})}><option value="upper">Шкала сверху</option><option value="focus">Увеличить основную шкалу</option><option value="lower">Нижняя лупа</option></select></label>
-      <label className="pt-depth">Подглавы<select aria-label="Отображение подглав" value={navigation.chapterMode} onChange={event=>changeNavigation({chapterMode:event.target.value as ChapterMode})}><option value="collapsed">Свёрнуто</option><option value="expanded">Раскрыто</option><option value="auto">Автоматически</option></select></label>
+    <div className="pt-tools">{view && <button onClick={() => zoom(null)}>{t("← Всё видео")}</button>}<button aria-label={t("Главы и масштаб на полоске")} aria-expanded={menu} onClick={() => setMenu(value => !value)}>{view ? `${focus?.chapter.title || t('Масштаб')} · ×${(player.duration / span).toFixed(1)}` : chapters.length ? t('Главы ⌄') : t('Масштаб ⌄')}</button></div>
+    {menu && <section className="pt-menu" aria-label={t("Главы на полосе плеера")}>
+      <div className="pt-menu-header"><strong>{chapters.length ? t('Главы видео') : t('Навигация по видео')}</strong><button aria-label={t("Закрыть главы на полоске")} onClick={() => setMenu(false)}>×</button></div>
+      <label className="pt-depth">Focus Zoom<select aria-label={t("Вариант Focus Zoom")} value={navigation.zoomMode} onChange={event=>changeNavigation({zoomMode:event.target.value as ZoomMode})}><option value="upper">{t("Шкала сверху")}</option><option value="focus">{t("Увеличить основную шкалу")}</option><option value="lower">{t("Нижняя лупа")}</option></select></label>
+      <label className="pt-depth">{t("Подглавы")}<select aria-label={t("Отображение подглав")} value={navigation.chapterMode} onChange={event=>changeNavigation({chapterMode:event.target.value as ChapterMode})}><option value="collapsed">{t("Свёрнуто")}</option><option value="expanded">{t("Раскрыто")}</option><option value="auto">{t("Автоматически")}</option></select></label>
       {settingsError&&<p role="alert">{settingsError}</p>}
-      {view && <button className="pt-reset" onClick={() => zoom(null)}>← Всё видео</button>}
-      {focus && <nav aria-label="Путь глав на полоске">{focus.path.map(chapter => <button key={chapter.id} onClick={() => zoom(chapter.id)}>{chapter.title} ›</button>)}</nav>}
-      <label className="pt-zoom-control">Масштаб ×{(player.duration / span).toFixed(1)}<input aria-label="Масштаб полоски" type="range" min="1" max="32" step="0.5" value={Math.min(32, player.duration / span)} onChange={event => manualZoom(Number(event.target.value))} /></label>
-      <label className="pt-depth">Детализация<select aria-label="Уровень глав на полоске" value={depth} onChange={event => setDepth(Number(event.target.value))}><option value="0">Основные разделы</option><option value="1">Подглавы</option><option value="2">Подробно</option><option value="3">Все уровни</option></select></label>
-      <div className="pt-tree">{chapters.length ? branch(chapters) : <p>У видео нет глав. Можно увеличивать шкалу вокруг текущего момента и переходить по личным закладкам.</p>}</div>
-      <p>{formatTime(start)} — {formatTime(end)} · двойной щелчок на сегменте увеличивает главу</p>
+      {view && <button className="pt-reset" onClick={() => zoom(null)}>{t("← Всё видео")}</button>}
+      {focus && <nav aria-label={t("Путь глав на полоске")}>{focus.path.map(chapter => <button key={chapter.id} onClick={() => zoom(chapter.id)}>{chapter.title} ›</button>)}</nav>}
+      <label className="pt-zoom-control">{t("Масштаб ×")}{(player.duration / span).toFixed(1)}<input aria-label={t("Масштаб полоски")} type="range" min="1" max="32" step="0.5" value={Math.min(32, player.duration / span)} onChange={event => manualZoom(Number(event.target.value))} /></label>
+      <label className="pt-depth">{t("Детализация")}<select aria-label={t("Уровень глав на полоске")} value={depth} onChange={event => setDepth(Number(event.target.value))}><option value="0">{t("Основные разделы")}</option><option value="1">{t("Подглавы")}</option><option value="2">{t("Подробно")}</option><option value="3">{t("Все уровни")}</option></select></label>
+      <div className="pt-tree">{chapters.length ? branch(chapters) : <p>{t("У видео нет глав. Можно увеличивать шкалу вокруг текущего момента и переходить по личным закладкам.")}</p>}</div>
+      <p>{formatTime(start)} — {formatTime(end)}{t(" · двойной щелчок на сегменте увеличивает главу")}</p>
     </section>}
-    <div ref={track} className="pt-track" role="slider" tabIndex={0} aria-label="Иерархическая полоса прогресса" aria-valuemin={start} aria-valuemax={end} aria-valuenow={Math.max(start, Math.min(end, player.time))} aria-valuetext={formatTime(player.time)}
+    <div ref={track} className="pt-track" dir="ltr" role="slider" tabIndex={0} aria-label={t("Иерархическая полоса прогресса")} aria-valuemin={start} aria-valuemax={end} aria-valuenow={Math.max(start, Math.min(end, player.time))} aria-valuetext={formatTime(player.time)}
       onPointerDown={event => { if (event.button !== 0) return; event.stopPropagation(); event.preventDefault(); event.currentTarget.focus({ preventScroll: true }); drag.current = event.pointerId; event.currentTarget.setPointerCapture(event.pointerId); point(event); }}
       onPointerLeave={()=>nativePreview.hide()} onPointerMove={event => { event.stopPropagation();if(view){const bounds=event.currentTarget.getBoundingClientRect();nativePreview.show(start+Math.max(0,Math.min(1,(event.clientX-bounds.left)/bounds.width))*span,event);} if (drag.current === event.pointerId) point(event);else if(event.pointerType==='mouse'){const rect=event.currentTarget.getBoundingClientRect();const at=start+(event.clientX-rect.left)/rect.width*span;const segment=segments.find(segment=>at>=segment.start&&at<segment.end);setHoverId(segment?.chapter?.id??null);} }}
       onPointerUp={event => { event.stopPropagation(); if (drag.current === event.pointerId) { point(event); drag.current = null; event.currentTarget.releasePointerCapture(event.pointerId); } }} onPointerCancel={() => { drag.current = null; }}
@@ -140,7 +144,7 @@ function Timeline() {
       <div className="pt-fill" style={{ width: `${progress}%` }} /><div className="pt-playhead" style={{ left: `${progress}%` }} />
       <div className="pt-subchapter-marks">{shownSubchapters.map(({chapter,range})=><i key={chapter.id} title={`${chapter.title} · ${formatTime(chapter.start)}–${formatTime(range?.end??end)}`} style={{left:`${(chapter.start-start)/span*100}%`}}/>)}</div>
     </div>
-    {shownSubchapters.length>0&&<div className="pt-child-lane" aria-label="Подглавы на полосе">{shownSubchapters.map(({chapter,range})=><button key={chapter.id} title={`${chapter.title} · ${formatTime(chapter.start)}–${formatTime(range?.end??end)}`} style={{left:`${(chapter.start-start)/span*100}%`,width:`${((range?.end??end)-chapter.start)/span*100}%`}} onPointerEnter={()=>{keepHover();setHoverId(chapter.id);}} onClick={()=>seekTo(chapter.start)}>{chapter.title}</button>)}</div>}
+    {shownSubchapters.length>0&&<div className="pt-child-lane" dir="ltr" aria-label={t("Подглавы на полосе")}>{shownSubchapters.map(({chapter,range})=><button key={chapter.id} title={`${chapter.title} · ${formatTime(chapter.start)}–${formatTime(range?.end??end)}`} style={{left:`${(chapter.start-start)/span*100}%`,width:`${((range?.end??end)-chapter.start)/span*100}%`}} onPointerEnter={()=>{keepHover();setHoverId(chapter.id);}} onClick={()=>seekTo(chapter.start)}>{chapter.title}</button>)}</div>}
     {modules.bookmarks&&player.videoId&&<BookmarkMarks key={player.videoId} videoId={player.videoId} start={start} end={end}/>}
   </div>;
 }

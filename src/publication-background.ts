@@ -1,3 +1,4 @@
+import {publicationServiceMessage} from './publication-errors';
 import {PUBLICATION_KEY,endpointPermission,validatePublicationSettings,validatePublication,effectivePublicationSettings} from './publication-model';
 import {storeBuild,releaseConfiguration} from './release-config';
 import {loadChapters} from './chapters';
@@ -8,7 +9,7 @@ export async function publicationRequest(message:Record<string,unknown>,trusted:
   const action=message.type;if(action!=='PUBLICATION_READ'&&!trusted)throw new Error('Эта операция доступна только из редактора расширения.');
   if(action==='PUBLICATION_CONFIGURE'){
     const safe=validatePublicationSettings(message.settings);
-    if(storeBuild&&(!releaseConfiguration.publicationEndpoint||safe.endpoint!==releaseConfiguration.publicationEndpoint))throw new Error('Подключение к произвольному сервису недоступно в магазинной версии.');
+    if(storeBuild&&(!releaseConfiguration.publicationEndpoint||safe.endpoint!==releaseConfiguration.publicationEndpoint))throw new Error('В этой сборке доступен только настроенный сервис публикаций.');
     if(safe.enabled&&safe.endpoint&&!await chrome.permissions.contains({origins:[endpointPermission(safe.endpoint)]}))throw new Error('Нет разрешения на доступ к сервису.');
     await chrome.storage.local.set({[PUBLICATION_KEY]:safe});return {settings:safe};
   }
@@ -20,13 +21,15 @@ export async function publicationRequest(message:Record<string,unknown>,trusted:
   const id=message.videoId;if(typeof id!=='string'||!/^[\w-]{11}$/.test(id))throw new Error('Открой конкретное видео.');
   const key=proofKey(settings.endpoint,id);
   async function request(method:string,path='',body?:unknown,proof?:Proof,revision?:unknown){
-    const response=await fetch(`${settings.endpoint}/v1/videos/${id}${path}`,{method,credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000),headers:{...(body?{'Content-Type':'application/json'}:{}),...(proof?{Authorization:`Bearer ${proof.token}`}:{}) ,...(revision===undefined?{}:{'If-Match':String(revision)})},...(body?{body:JSON.stringify(body)}:{})});
+    const serialized=body===undefined?undefined:JSON.stringify(body);
+    if(serialized&&new TextEncoder().encode(serialized).byteLength>1_000_000)throw new Error('Проект больше 1 МБ. Уменьши встроенные изображения или сохрани проект в JSON.');
+    const response=await fetch(`${settings.endpoint}/v1/videos/${id}${path}`,{method,credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000),headers:{...(body?{'Content-Type':'application/json'}:{}),...(proof?{Authorization:`Bearer ${proof.token}`}:{}) ,...(revision===undefined?{}:{'If-Match':String(revision)})},...(body?{body:serialized}:{})});
     const reader=response.body?.getReader();let bytes=0;const chunks:Uint8Array[]=[];
     if(reader)try{for(;;){const {done,value}=await reader.read();if(done)break;bytes+=value.length;if(bytes>6_000_000)throw new Error('Ответ сервиса слишком большой.');chunks.push(value);}}finally{await reader.cancel();}
     const buffer=new Uint8Array(bytes);let offset=0;for(const chunk of chunks){buffer.set(chunk,offset);offset+=chunk.length;}
     let result;try{result=JSON.parse(new TextDecoder().decode(buffer));}catch{throw new Error('Сервис вернул некорректный JSON.');}
     if(response.status===404&&method==='GET')return {publication:null,revision:Number.isSafeInteger(result.revision)&&result.revision>=0?result.revision:0};
-    if(!response.ok)throw new Error(response.status===409?'Публикация изменилась. Сначала проверь текущую ревизию.':String(result.error??`Ошибка сервиса ${response.status}`).slice(0,500));
+    if(!response.ok)throw new Error(publicationServiceMessage(response.status,result.error));
     return result;
   }
   if(action==='PUBLICATION_READ'){

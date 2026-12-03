@@ -1,0 +1,235 @@
+{
+  "help": {
+    "title": [
+      "Помощь Enhanced YouTube+",
+      "Enhanced YouTube+ help",
+      "Ayuda de Enhanced YouTube+"
+    ],
+    "intro": [
+      "Для настольных Microsoft Edge и Google Chrome. Независимый проект, не продукт YouTube или Google.",
+      "For desktop Microsoft Edge and Google Chrome. An independent project, not a YouTube or Google product.",
+      "Para Microsoft Edge y Google Chrome de escritorio. Un proyecto independiente, no un producto de YouTube ni de Google."
+    ],
+    "sections": [
+      [
+        [
+          "Установка с GitHub",
+          "Install from GitHub",
+          "Instalar desde GitHub"
+        ],
+        [
+          [
+            "Скачай ZIP из GitHub Releases и распакуй в постоянную папку. Открой edge://extensions или chrome://extensions, включи режим разработчика и через «Загрузить распакованное» выбери папку extension из архива. Проверь, что расширение включено.",
+            "Download the ZIP from GitHub Releases and extract it to a permanent folder. Open edge://extensions or chrome://extensions, enable Developer mode, choose Load unpacked, and select the extension folder from the archive. Make sure the extension is enabled.",
+            "Descarga el ZIP de GitHub Releases y extráelo en una carpeta permanente. Abre edge://extensions o chrome://extensions, activa el Modo de desarrollador, pulsa Cargar descomprimida y selecciona la carpeta extension del archivo. Comprueba que la extensión esté activada."
+          ],
+          [
+            "Не удаляй папку после установки. Для обновления замени файлы в той же папке и нажми «Перезагрузить» на карточке расширения. Сначала сохрани незавершённые правки в редакторе.",
+            "Keep the installation folder. To update, replace its files and click Reload on the extension card. Save any unfinished editor changes first.",
+            "Conserva la carpeta de instalación. Para actualizar, sustituye los archivos y pulsa Recargar en la tarjeta de la extensión. Guarda antes los cambios pendientes del editor."
+          ]
+        ]
+      ],
+      [
+        [
+          "Начало работы",
+          "Getting started",
+          "Primeros pasos"
+        ],
+        [
+          [
+            "Открой обычное видео YouTube. Если вкладка уже была открыта, нажми значок расширения и открой панель. При необходимости сохрани правки и обнови страницу.",
+            "Open a regular YouTube video. If the tab was already open, click the extension icon and open the panel. Save your changes and reload the page if needed.",
+            "Abre un vídeo normal de YouTube. Si la pestaña ya estaba abierta, pulsa el icono de la extensión y abre el panel. Si hace falta, guarda los cambios y recarga la página."
+          ],
+          [
+            "Оформление YouTube по умолчанию сохраняется. Первичную настройку можно пропустить и открыть позднее. В версии 2.0 язык интерфейса определяется автоматически; ручной выбор доступен в окне расширения и в настройках языка.",
+            "YouTube keeps its default appearance. You can skip first-time setup and reopen it later. In version 2.0, interface language is detected automatically; change it manually in the extension popup or language settings.",
+            "Se conserva el aspecto predeterminado de YouTube. Puedes saltarte la configuración inicial y volver después. En la versión 2.0 el idioma de la interfaz se detecta automáticamente; puedes cambiarlo en la ventana de la extensión o en los ajustes de idioma."
+          ]
+        ]
+      ],
+      [
+        [
+          "Главы и личные инструменты",
+          "Chapters and personal tools",
+          "Capítulos y herramientas personales"
+        ],
+        [
+          [
+            "Раскрывай главы и подглавы, переходи по таймкодам и выбирай зум шкалы. Доступные таймкоды и штатное превью зависят от видео. Таймкоды из загруженных комментариев можно отключить в настройках навигации.",
+            "Expand chapters and subchapters, seek using timestamps, and choose a timeline zoom mode. Available timestamps and native previews depend on the video. Disable timestamps from loaded comments in navigation settings if you prefer.",
+            "Despliega capítulos y subcapítulos, salta a las marcas de tiempo y elige un modo de zoom. Las marcas disponibles y las vistas previas nativas dependen del vídeo. Puedes desactivar las marcas de los comentarios cargados en los ajustes de navegación."
+          ],
+          [
+            "Заметки и закладки привязаны ко времени и сохраняются локально. Повтор A–B воспроизводит выбранный фрагмент. Цвета, фон и обводки применяются ко всему поддерживаемому YouTube и панели вместе; восстановление стандартного вида не удаляет записи.",
+            "Notes and bookmarks are timestamped and stored locally. A–B repeat loops a selected segment. Colors, backgrounds, and outlines apply across supported YouTube pages and the panel together. Restoring the default appearance keeps your records.",
+            "Las notas y los marcadores tienen marcas de tiempo y se guardan localmente. La repetición A–B repite el fragmento elegido. Los colores, el fondo y los bordes se aplican a las páginas compatibles de YouTube y al panel. Restaurar el aspecto original conserva tus datos."
+          ]
+        ]
+      ],
+      [
+        [
+          "Резервные копии и перенос",
+          "Backups and transfer",
+          "Copias de seguridad y transferencia"
+        ],
+        [
+          [
+            "Перед сменой установки экспортируй резервную копию. В новой установке открой перенос данных, выбери файл, проверь сводку и подтверди импорт. Совпадающие записи по умолчанию сохраняются; замена включается отдельно. Не удаляй старую установку до проверки.",
+            "Export a backup before switching installations. In the new installation, open data transfer, select the file, review the summary, and confirm the import. Matching records are kept by default; replacement is a separate choice. Keep the old installation until you have checked the transfer.",
+            "Exporta una copia antes de cambiar de instalación. En la nueva, abre la transferencia de datos, selecciona el archivo, revisa el resumen y confirma la importación. Las entradas coincidentes se conservan de forma predeterminada; la sustitución se activa aparte. Mantén la instalación anterior hasta comprobar la transferencia."
+          ]
+        ]
+      ],
+      [
+        [
+          "Авторам и зрителям",
+          "Creators and viewers",
+          "Creadores y espectadores"
+        ],
+        [
+          [
+            "Редактор доступен из меню расширения и YouTube Studio. Помощник объясняет создание глав, подглав и экранных пояснений. Сохрани проект; его можно перенести JSON-файлом или скопировать главы для описания видео.",
+            "Open the author editor from the extension menu or YouTube Studio. Its guide explains chapters, subchapters, and on-screen annotations. Save your project, transfer it as JSON, or copy its chapter list into the video description.",
+            "Abre el editor desde el menú de la extensión o YouTube Studio. La guía explica los capítulos, subcapítulos y las notas en pantalla. Guarda el proyecto, transfiérelo como JSON o copia la lista de capítulos en la descripción del vídeo."
+          ],
+          [
+            "В версии 2.0 можно отдельно подключить общий сервис. Автор сохраняет проект, получает код, добавляет его отдельной строкой в описание этого видео в Studio, проверяет ревизию и публикует проект в редакторе. Код действует 24 часа; после публикации строку можно удалить. Для следующего изменения описание проверяется снова.",
+            "Version 2.0 offers an optional shared service. Save your author project, request a code, add it as a separate line to that video’s description in Studio, check the revision, and publish from the editor. The code lasts 24 hours. Remove the line after publishing if you wish; further changes require another description check.",
+            "La versión 2.0 ofrece un servicio compartido opcional. Guarda el proyecto, solicita un código, añádelo como línea independiente a la descripción de ese vídeo en Studio, comprueba la revisión y publica desde el editor. El código dura 24 horas. Puedes quitar la línea después de publicar; los cambios posteriores vuelven a comprobar la descripción."
+          ],
+          [
+            "Зритель включает получение авторской разметки по своему желанию. Личные заметки, закладки и оформление при этом не публикуются. В старой версии 1.0 общий сервис отсутствует: используй JSON и главы в описании.",
+            "Viewers choose whether to enable shared author projects. Personal notes, bookmarks, and appearance settings are not published. The older 1.0 download has no shared service; use JSON transfer and description chapters there.",
+            "El espectador decide si activa los proyectos compartidos. Las notas personales, los marcadores y los ajustes de diseño no se publican. El paquete antiguo 1.0 no incluye el servicio compartido: usa archivos JSON y capítulos en la descripción."
+          ],
+          [
+            "Сервис поддерживает видео с открытым доступом или доступом по ссылке. Закрытые видео можно редактировать и переносить локально.",
+            "The service supports public and unlisted videos. Private videos can still be edited and transferred locally.",
+            "El servicio admite vídeos públicos y ocultos mediante enlace. Los vídeos privados pueden editarse y transferirse de forma local."
+          ]
+        ]
+      ],
+      [
+        [
+          "Сообщить об ошибке",
+          "Report a problem",
+          "Informar de un problema"
+        ],
+        [
+          [
+            "Открой форму ошибки в панели, опиши проблему, просмотри и скачай отчёт. Автоматической отправки нет. Сам отправь нужный файл в поддержку. Не включай пароли, коды входа, API-ключи и личные резервные копии.",
+            "Open the problem report form in the panel, describe the issue, review the report, and download it. Nothing is sent automatically. Email the file to support yourself if needed. Do not include passwords, login codes, API keys, or personal backups.",
+            "Abre el formulario de problemas del panel, describe el error, revisa el informe y descárgalo. No se envía nada automáticamente. Si hace falta, envía tú el archivo a soporte. No incluyas contraseñas, códigos de acceso, claves API ni copias personales."
+          ]
+        ]
+      ]
+    ]
+  },
+  "privacy": {
+    "title": [
+      "Конфиденциальность Enhanced YouTube+",
+      "Enhanced YouTube+ privacy",
+      "Privacidad de Enhanced YouTube+"
+    ],
+    "intro": [
+      "Для GitHub-сборок Enhanced YouTube+. Сведения об общем сервисе применяются, только если он есть в установленной версии и ты его включил.",
+      "For GitHub builds of Enhanced YouTube+. Shared-service information applies only when your installed version includes that service and you enable it.",
+      "Para las versiones de Enhanced YouTube+ distribuidas en GitHub. La información del servicio compartido se aplica solo si tu versión lo incluye y lo activas."
+    ],
+    "sections": [
+      [
+        [
+          "Локальные данные",
+          "Local data",
+          "Datos locales"
+        ],
+        [
+          [
+            "Настройки, язык интерфейса, заметки, закладки, позиции просмотра, изображения и авторские проекты хранятся в этом профиле браузера. Резервные снимки хранятся в IndexedDB. Расширение читает доступную страницу YouTube, ID и состояние видео для навигации и привязки записей.",
+            "Settings, interface language, notes, bookmarks, playback positions, images, and author projects are stored in this browser profile. Recovery snapshots are stored in IndexedDB. The extension reads the available YouTube page, video ID, and player state for navigation and timestamped records.",
+            "Los ajustes, el idioma de la interfaz, las notas, los marcadores, las posiciones, las imágenes y los proyectos se guardan en este perfil del navegador. Las instantáneas de recuperación se guardan en IndexedDB. La extensión lee la página disponible de YouTube, el ID del vídeo y el estado del reproductor para la navegación y las entradas con marcas de tiempo."
+          ],
+          [
+            "Экспорт создаёт файл на устройстве; импорт читает выбранный файл. Локальное видео для предпросмотра не отправляется на сервер и не включается в проект. Языковые пакеты интерфейса входят в сборку; текст пользователя не отправляется переводчику.",
+            "Export creates a file on your device; import reads a file you select. Local preview videos are not uploaded or included in projects. Interface language packs are bundled with the extension; user text is not sent to a translation service.",
+            "La exportación crea un archivo en tu dispositivo y la importación lee el archivo que eliges. Los vídeos locales de vista previa no se suben ni se incluyen en los proyectos. Los paquetes de idioma vienen con la extensión; el texto del usuario no se envía a un traductor."
+          ]
+        ]
+      ],
+      [
+        [
+          "Необязательный общий сервис",
+          "Optional shared service",
+          "Servicio compartido opcional"
+        ],
+        [
+          [
+            "При включении общего сервиса расширение обращается к enhanced-youtube-plus.enhancedyoutube.workers.dev. Сервис и инфраструктура Cloudflare получают ID запрашиваемого видео и обычные данные соединения, включая IP-адрес. В базе приложения нет журнала истории просмотра; инфраструктура может вести технические журналы.",
+            "When you enable the shared service, the extension contacts enhanced-youtube-plus.enhancedyoutube.workers.dev. The service and Cloudflare infrastructure receive the requested video ID and normal connection data, including your IP address. The application database has no viewing-history log; infrastructure may keep technical logs.",
+            "Al activar el servicio compartido, la extensión se conecta a enhanced-youtube-plus.enhancedyoutube.workers.dev. El servicio y la infraestructura de Cloudflare reciben el ID del vídeo solicitado y los datos habituales de conexión, incluida tu dirección IP. La base de datos de la aplicación no contiene un historial de visualización; la infraestructura puede conservar registros técnicos."
+          ],
+          [
+            "Публикация отправляет только сохранённые авторские главы и локализацию: тексты, временные границы, языковые версии и встроенные элементы проекта. Они становятся доступны другим людям по ID видео. Личные заметки, закладки, настройки оформления и несохранённые правки в публикацию не входят.",
+            "Publishing sends only saved author chapters and localization: text, timing, language versions, and embedded project elements. These become accessible to others using the video ID. Personal notes, bookmarks, appearance settings, and unsaved changes are not included.",
+            "La publicación envía solo los capítulos y la localización guardados por el autor: textos, tiempos, versiones lingüísticas y elementos integrados en el proyecto. Otras personas pueden acceder a ellos mediante el ID del vídeo. Las notas personales, los marcadores, los ajustes de diseño y los cambios sin guardar no se incluyen."
+          ],
+          [
+            "Для проверки доступа сервер читает публичное описание видео через YouTube Data API и ищет строку подтверждения. Код действует 24 часа; в базе хранится хеш секрета. Метаданные YouTube обновляются при необходимости; устаревшие данные канала очищаются через 29 дней. Авторский проект хранится до удаления публикации.",
+            "To verify access, the server reads the public video description through the YouTube Data API and checks the verification line. Codes last 24 hours; the database stores a hash of the secret. YouTube metadata is refreshed when needed, and stale channel metadata is cleared after 29 days. Author projects remain until their publication is deleted.",
+            "Para verificar el acceso, el servidor lee la descripción pública mediante YouTube Data API y comprueba la línea de verificación. Los códigos duran 24 horas; la base de datos guarda un hash del secreto. Los metadatos de YouTube se actualizan cuando hace falta y los datos antiguos del canal se eliminan después de 29 días. Los proyectos se conservan hasta que se elimina su publicación."
+          ],
+          [
+            "Общий сервис можно выключить в настройках. Это прекращает получение разметки, но не удаляет ранее опубликованный проект. Для удаления автор использует действие удаления публикации и подтверждение доступа к видео. Сохранённые локальные проекты удаляются отдельно.",
+            "Disable the shared service in settings to stop fetching projects. This does not remove a previously published project. Authors delete publications using the editor’s deletion action and video-access verification. Saved local projects are deleted separately.",
+            "Desactiva el servicio en los ajustes para dejar de recibir proyectos. Esto no elimina un proyecto ya publicado. El autor elimina la publicación desde el editor y verifica el acceso al vídeo. Los proyectos locales se eliminan por separado."
+          ]
+        ]
+      ],
+      [
+        [
+          "Отчёты и удаление данных",
+          "Reports and data deletion",
+          "Informes y eliminación de datos"
+        ],
+        [
+          [
+            "У расширения нет автоматической отправки отчётов и собственной аналитики. Форма ошибки добавляет версию, браузер, язык, размер окна и тип страницы к описанию пользователя. Содержимое видно до скачивания. Личные заметки, проекты и ключи для отчёта не считываются. Пользователь сам решает, кому передать файл.",
+            "The extension has no automatic report submission or its own analytics. The report form adds extension version, browser, language, window size, and page type to your description. Review the content before downloading. Personal notes, projects, and keys are not read for the report. You decide whom to send the file to.",
+            "La extensión no envía informes automáticamente ni incorpora analítica propia. El formulario añade la versión, el navegador, el idioma, el tamaño de ventana y el tipo de página a tu descripción. Puedes revisarlo antes de descargarlo. No se leen notas personales, proyectos ni claves para el informe. Tú decides a quién enviar el archivo."
+          ],
+          [
+            "Локальные записи можно удалить через интерфейс. Удаление расширения очищает его браузерное хранилище; скачанные файлы остаются на устройстве. Сброс оформления не удаляет личные записи и не удаляет публикации с сервера.",
+            "Delete local records through the interface. Uninstalling clears the extension’s browser storage; downloaded files stay on your device. Resetting appearance does not delete personal records or server publications.",
+            "Puedes eliminar los datos locales desde la interfaz. Al desinstalar se borra el almacenamiento de la extensión; los archivos descargados permanecen en el dispositivo. Restablecer el diseño no elimina los datos personales ni las publicaciones del servidor."
+          ]
+        ]
+      ],
+      [
+        [
+          "Сайт и поддержка",
+          "Website and support",
+          "Sitio web y soporte"
+        ],
+        [
+          [
+            "Сайт размещён на Tilda. Платформа получает обычные данные HTTP-соединения и может применять технические cookies и статистику согласно своим условиям. Сайт не имеет доступа к хранилищу расширения. Выбранный язык сайта сохраняется локально в браузере.",
+            "The website is hosted on Tilda. The platform receives normal HTTP connection data and may use technical cookies and statistics under its own terms. The site cannot access extension storage. Your website language choice is stored locally in the browser.",
+            "El sitio está alojado en Tilda. La plataforma recibe los datos habituales de conexión HTTP y puede usar cookies técnicas y estadísticas según sus condiciones. El sitio no tiene acceso al almacenamiento de la extensión. El idioma elegido se guarda localmente en el navegador."
+          ],
+          [
+            "Если ты отправляешь письмо, адрес отправителя, текст и вложения поступают в Gmail поддержки и используются для ответа. Не отправляй пароли, коды входа и ненужные личные данные. Для вопросов о своём обращении и удаления полученных материалов напиши на enhancedyoutube@gmail.com.",
+            "If you email support, your sender address, message, and attachments reach our support Gmail mailbox and are used to respond. Do not send passwords, login codes, or unnecessary personal data. For questions about your request or deletion of received materials, email enhancedyoutube@gmail.com.",
+            "Si escribes a soporte, tu dirección, el mensaje y los adjuntos llegan al buzón de Gmail de soporte y se usan para responder. No envíes contraseñas, códigos de acceso ni datos personales innecesarios. Para consultar tu solicitud o pedir la eliminación de los materiales recibidos, escribe a enhancedyoutube@gmail.com."
+          ],
+          [
+            "Данные используются для описанных функций и ответа на обращения. Мы не продаём их и не используем для рекламы или оценки кредитоспособности.",
+            "Data is used for the functions described here and for responding to support requests. We do not sell it or use it for advertising or credit assessment.",
+            "Los datos se usan para las funciones descritas y para responder a las solicitudes de soporte. No los vendemos ni los usamos para publicidad o evaluación crediticia."
+          ]
+        ]
+      ]
+    ]
+  }
+}

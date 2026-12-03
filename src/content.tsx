@@ -1,3 +1,7 @@
+import {t} from './interface-locale';
+import {useEffect} from 'react';
+import {useInterfaceLocale} from './ui/InterfaceLanguagePicker';
+import {languageDirection} from './interface-language';
 import { VisualLayer } from './visual-layer';
 import {startPublicationRuntime} from './publication-runtime';
 import { readPageChapters } from './native-chapters';
@@ -18,8 +22,11 @@ import { startPlaybackSettings } from './viewer-settings';
 
 
 function ManagedUI({shadow, studio}: {shadow: ShadowRoot; studio: boolean}) {
+  const locale=useInterfaceLocale();
+  useEffect(()=>{shadow.host.setAttribute('lang',locale.language);shadow.host.setAttribute('dir',languageDirection(locale.language));},[shadow,locale.language]);
   const {settings: modules} = useModules();
-  return <>{modules.appearance && <ModuleBoundary name="Оформление" quiet><AppearanceRuntime shadow={shadow} /></ModuleBoundary>}{studio ? modules.creator && <ModuleBoundary name="Кнопка редактора"><StudioApp /></ModuleBoundary> : <><ModuleBoundary name="Панель зрителя"><App /></ModuleBoundary>{modules.localization&&<ModuleBoundary name="Локализация" quiet><VisualLayer/></ModuleBoundary>}{modules.navigation && <ModuleBoundary name="Полоса плеера" quiet><PlayerTimeline /></ModuleBoundary>}</>}</>;
+  if(!locale.ready)return null;
+  return <>{modules.appearance && <ModuleBoundary name={t("Оформление")} quiet><AppearanceRuntime shadow={shadow} /></ModuleBoundary>}{studio ? modules.creator && <ModuleBoundary name={t("Кнопка редактора")}><StudioApp /></ModuleBoundary> : <><ModuleBoundary name={t("Панель зрителя")}><App /></ModuleBoundary>{modules.localization&&<ModuleBoundary name={t("Локализация")} quiet><VisualLayer/></ModuleBoundary>}{modules.navigation && <ModuleBoundary name={t("Полоса плеера")} quiet><PlayerTimeline /></ModuleBoundary>}</>}</>;
 }
 
 const hostId = 'yt-enhance-plus-root';
@@ -50,7 +57,7 @@ if (!session.__yteDispose) {
   if(!studio)registerPage();
   root.render(<ManagedUI shadow={shadow} studio={studio} />);
   const listener: Parameters<typeof chrome.runtime.onMessage.addListener>[0] = (message, _sender, respond) => {
-    if(message?.type==='READ_PAGE_CHAPTERS'){try{const player=readPlayer();if(!player.videoId || player.videoId!==message.videoId)throw new Error('Открыто другое видео.');respond({ok:true,doc:readPageChapters(player.videoId,player.duration)});}catch(reason){respond({ok:false,error:(reason as Error).message});}return;}
+    if(message?.type==='READ_PAGE_CHAPTERS'){try{const player=readPlayer();if(!player.videoId || player.videoId!==message.videoId)throw new Error(t('Открыто другое видео.'));respond({ok:true,doc:readPageChapters(player.videoId,player.duration)});}catch(reason){respond({ok:false,error:(reason as Error).message});}return;}
     if (message?.type === 'PING' || message?.type === 'OPEN_PANEL') {
       placement.place();
       if (message.type === 'OPEN_PANEL') requestPanelOpen();

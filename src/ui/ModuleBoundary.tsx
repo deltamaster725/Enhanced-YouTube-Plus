@@ -1,3 +1,4 @@
+import {t} from '../interface-locale';
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 
 type Props = { name: string; children: ReactNode; quiet?: boolean };
@@ -16,8 +17,8 @@ export class ModuleBoundary extends Component<Props, { failed: boolean }> {
     if (!this.state.failed) return this.props.children;
     if (this.props.quiet) return null;
     return <div className="module-error" role="alert" style={{ pointerEvents: 'auto' }}>
-      <p>Инструмент «{this.props.name}» остановлен из-за ошибки.</p>
-      <button onClick={() => this.setState({ failed: false })}>Попробовать снова</button>
+      <p>{t("Инструмент «")}{t(this.props.name)}{t("» остановлен из-за ошибки.")}</p>
+      <button onClick={() => this.setState({ failed: false })}>{t("Попробовать снова")}</button>
     </div>;
   }
 }

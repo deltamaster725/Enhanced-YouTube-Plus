@@ -1,6 +1,6 @@
 {
   "name": "yt-enhance-plus",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -18,7 +18,8 @@
     "build:server": "node server/build.mjs",
     "start:server": "node server/start.mjs",
     "test:publication": "node server/build.mjs && node scripts/test-publication.mjs",
-    "test:publication-client": "node scripts/test-publication-client.mjs"
+    "test:publication-client": "node scripts/test-publication-client.mjs",
+    "test:interface-language": "node scripts/test-interface-language.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

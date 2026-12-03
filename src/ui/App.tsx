@@ -1,3 +1,6 @@
+import {t} from '../interface-locale';
+import {useInterfaceLocale} from './InterfaceLanguagePicker';
+import {languageDirection} from '../interface-language';
 import { LanguagePanel } from './LanguagePanel';
 import {GettingStarted} from './GettingStarted';
 import {useLauncherDrag} from './useLauncherDrag';
@@ -46,6 +49,7 @@ function Icon({ name }: { name: 'bookmark' | 'close' | 'arrow' | 'trash' | 'plus
 }
 
 export function App() {
+ const interfaceLocale=useInterfaceLocale();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   const {settings: modules, ready: modulesReady} = useModules();
@@ -124,7 +128,7 @@ export function App() {
 
   function updatePreferences(next: typeof preferences) {
     setPreferences(next);
-    void chrome.storage.local.set({ 'yte:viewer-preferences': next }).catch(() => setError('Не удалось сохранить настройки. Перезагрузи страницу и попробуй снова.'));
+    void chrome.storage.local.set({ 'yte:viewer-preferences': next }).catch(() => setError(t('Не удалось сохранить настройки. Перезагрузи страницу и попробуй снова.')));
   }
 
 
@@ -138,15 +142,15 @@ export function App() {
 
   function jump(time: number) {
     setError('');
-    if (!seekTo(time)) setError('Плеер пока недоступен. Дождись загрузки видео или окончания рекламы.');
+    if (!seekTo(time)) setError(t('Плеер пока недоступен. Дождись загрузки видео или окончания рекламы.'));
   }
 
   function handleSeek(event: FormEvent) {
     event.preventDefault();
     const seconds = parsePreciseTime(target);
-    if (seconds === null) { setError('Введи время: 90, 1:30, 1:02:30 или 1:30.250.'); return; }
+    if (seconds === null) { setError(t('Введи время: 90, 1:30, 1:02:30 или 1:30.250.')); return; }
     const current = readPlayer();
-    if (seconds > current.duration) { setError('Это время находится за концом видео.'); return; }
+    if (seconds > current.duration) { setError(t('Это время находится за концом видео.')); return; }
     jump(seconds);
   }
 
@@ -156,7 +160,7 @@ export function App() {
     if (!current.available || !current.videoId || current.videoId !== player.videoId || saving) return;
     const bookmark: Bookmark = {
       id: crypto.randomUUID(), videoId: current.videoId,
-      time: Math.floor(current.time), title: `Момент ${formatTime(current.time)}`,
+      time: Math.floor(current.time), title: t("Момент {value0}",{value0:String(formatTime(current.time))}),
       createdAt: Date.now(),
     };
     setSaving(true);
@@ -164,10 +168,10 @@ export function App() {
     try {
       await saveBookmark(bookmark);
       if (readPlayer().videoId === bookmark.videoId) {
-        setNotice('Закладка сохранена');
+        setNotice(t('Закладка сохранена'));
       }
     } catch {
-      setError('Не удалось сохранить закладку. Перезагрузи страницу после обновления расширения и попробуй снова.');
+      setError(t('Не удалось сохранить закладку. Перезагрузи страницу после обновления расширения и попробуй снова.'));
     } finally { setSaving(false); }
   }
 
@@ -189,27 +193,27 @@ export function App() {
       const b=action==='markB'?now:Math.min(current.duration,Math.max(a+15,parseTime(old?.end??'')??0));
       setRangeDraft({videoId:current.videoId,start:formatTime(a),end:formatTime(b)});setOpen(true);setTab('range');return;
     }
-    if(action==='loop'){if(loop){setLoop(null);return;}if(selectedRange){setLoop(selectedRange);}else{setOpen(true);setTab('range');setNotice('Выбери начало A и конец B.');}return;}
+    if(action==='loop'){if(loop){setLoop(null);return;}if(selectedRange){setLoop(selectedRange);}else{setOpen(true);setTab('range');setNotice(t('Выбери начало A и конец B.'));}return;}
     if(action==='previousBookmark'||action==='nextBookmark'){
-      void loadBookmarks(current.videoId).then(items=>{const fresh=readPlayer();if(fresh.videoId!==current.videoId)return;const item=action==='previousBookmark'?[...items].reverse().find(item=>item.time<fresh.time-1):items.find(item=>item.time>fresh.time+1);if(item)jump(item.time);}).catch(()=>setError('Не удалось прочитать закладки. Перезагрузи страницу.'));return;
+      void loadBookmarks(current.videoId).then(items=>{const fresh=readPlayer();if(fresh.videoId!==current.videoId)return;const item=action==='previousBookmark'?[...items].reverse().find(item=>item.time<fresh.time-1):items.find(item=>item.time>fresh.time+1);if(item)jump(item.time);}).catch(()=>setError(t('Не удалось прочитать закладки. Перезагрузи страницу.')));return;
     }
     if(action==='copyLink'){
       const link=`https://www.youtube.com/watch?v=${current.videoId}&t=${Math.floor(current.time)}s`;
-      void navigator.clipboard.writeText(link).then(()=>setNotice('Ссылка скопирована'),()=>{setLinkFallback(link);setOpen(true);});
+      void navigator.clipboard.writeText(link).then(()=>setNotice(t('Ссылка скопирована')),()=>{setLinkFallback(link);setOpen(true);});
     }
   };
-  const status = player.ad ? 'Дождись окончания рекламы'
-    : player.live ? 'Прямые эфиры пока не поддерживаются'
-    : player.available ? 'Подключено к плееру' : 'Ожидаем загрузку видео';
+  const status = player.ad ? t('Дождись окончания рекламы')
+    : player.live ? t('Прямые эфиры пока не поддерживаются')
+    : player.available ? t('Подключено к плееру') : t('Ожидаем загрузку видео');
 
   const seekControls=<>
-        <div className="skip-row"><button disabled={!player.available} onClick={() => jump(readPlayer().time - 10)}>−10 сек</button><button disabled={!player.available} onClick={() => jump(readPlayer().time + 10)}>+10 сек</button></div>
+        <div className="skip-row"><button disabled={!player.available} onClick={() => jump(readPlayer().time - 10)}>{t("−10 сек")}</button><button disabled={!player.available} onClick={() => jump(readPlayer().time + 10)}>{t("+10 сек")}</button></div>
         <form className="seek-row" onSubmit={handleSeek}>
-          <label className="sr-only" htmlFor="yte-time">Время перехода</label>
-          <input id="yte-time" value={target} onChange={event => setTarget(event.target.value)} placeholder="12:34 или 12:34.250" autoComplete="off" maxLength={18} />
-          <button className="icon-button seek-button" disabled={!player.available} aria-label="Перейти к указанному времени" title="Перейти" type="submit"><Icon name="arrow" /></button>
+          <label className="sr-only" htmlFor="yte-time">{t("Время перехода")}</label>
+          <input id="yte-time" value={target} onChange={event => setTarget(event.target.value)} placeholder={t("12:34 или 12:34.250")} autoComplete="off" maxLength={18} />
+          <button className="icon-button seek-button" disabled={!player.available} aria-label={t("Перейти к указанному времени")} title={t("Перейти")} type="submit"><Icon name="arrow" /></button>
         </form>
-        <details><summary>Точная настройка момента</summary><div className="skip-row">{[-1,-.1,.1,1].map(delta=><button key={delta} disabled={!player.available} onClick={()=>{setError('');if(!stepPlayer(delta))setError('Плеер пока недоступен.');}}>{delta>0?'+':''}{delta} сек</button>)}</div><p className="helper">Шаг ставит видео на паузу. Для точного перехода можно ввести миллисекунды через точку или запятую: 1:30.250.</p></details>
+        <details><summary>{t("Точная настройка момента")}</summary><div className="skip-row">{[-1,-.1,.1,1].map(delta=><button key={delta} disabled={!player.available} onClick={()=>{setError('');if(!stepPlayer(delta))setError(t('Плеер пока недоступен.'));}}>{delta>0?'+':''}{delta}{t(" сек")}</button>)}</div><p className="helper">{t("Шаг ставит видео на паузу. Для точного перехода можно ввести миллисекунды через точку или запятую: 1:30.250.")}</p></details>
   </>;
   function topic(direction: -1 | 1){
     const points=[...new Set(flatten(chapters).map(item=>item.chapter.start))].sort((a,b)=>a-b);
@@ -217,7 +221,7 @@ export function App() {
     const next=direction===1?points.find(time=>time>now+1):[...points].reverse().find(time=>time<now-1);
     if(next!==undefined)jump(next);
   }
-  return <div className="enhance" data-profile={workspace.dock?'Study':'Unified'} lang="ru" onKeyDown={event => {
+  return <div className="enhance" data-profile={workspace.dock?'Study':'Unified'} lang={interfaceLocale.language} dir={languageDirection(interfaceLocale.language)} onKeyDown={event => {
     // Ввод в панели не должен запускать горячие клавиши плеера.
     event.stopPropagation();
     if (event.key === 'Escape') { if (menuOpen) setMenuOpen(false); else { setOpen(false); toggleRef.current?.focus(); } }
@@ -227,18 +231,18 @@ export function App() {
       <header className="header">
         <div className="brand"><strong>Enhanced YouTube<span className="accent">+</span></strong></div>
         <div className="header-actions">
-        <button className="icon-button" aria-label="Сохранить момент" title="Сохранить момент" hidden={!visibleTools.bookmarks} disabled={!modules.bookmarks || !player.available || saving} onClick={() => { void addBookmark(); }}><Icon name="bookmark" /></button>
-        <button ref={moreRef} className="icon-button" aria-label="Ещё" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}>•••</button>
+        <button className="icon-button" aria-label={t("Сохранить момент")} title={t("Сохранить момент")} hidden={!visibleTools.bookmarks} disabled={!modules.bookmarks || !player.available || saving} onClick={() => { void addBookmark(); }}><Icon name="bookmark" /></button>
+        <button ref={moreRef} className="icon-button" aria-label={t("Ещё")} aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}>•••</button>
         {menuOpen && <FloatingMenu anchor={moreRef} onClose={()=>setMenuOpen(false)}>
-          {canBookmarks && <button onClick={() => { setTab('bookmarks'); setMenuOpen(false); }}>Закладки</button>}
-          {canNotes && <button onClick={() => { setTab('notes'); setMenuOpen(false); }}>Заметки</button>}
-          {canRange && <button onClick={() => { setTab('range'); setMenuOpen(false); }}>Повтор фрагмента</button>}
-          {canInfo&&<button onClick={()=>{setTab('info');setMenuOpen(false);}}>Пояснения и источники</button>}
-          <button onClick={() => { setTab('settings'); setMenuOpen(false); }}>Настройки зрителя</button>
-          <button onClick={()=>{setTab('feedback');setMenuOpen(false);}}>Сообщить об ошибке</button>
-          {canCreator && <button onClick={() => { setMenuOpen(false); void chrome.runtime.sendMessage({ type: 'OPEN_EDITOR', videoId: player.videoId }).catch(() => setError('Не удалось открыть редактор. Обнови расширение.')); }}>Редактор автора ↗</button>}
+          {canBookmarks && <button onClick={() => { setTab('bookmarks'); setMenuOpen(false); }}>{t("Закладки")}</button>}
+          {canNotes && <button onClick={() => { setTab('notes'); setMenuOpen(false); }}>{t("Заметки")}</button>}
+          {canRange && <button onClick={() => { setTab('range'); setMenuOpen(false); }}>{t("Повтор фрагмента")}</button>}
+          {canInfo&&<button onClick={()=>{setTab('info');setMenuOpen(false);}}>{t("Пояснения и источники")}</button>}
+          <button onClick={() => { setTab('settings'); setMenuOpen(false); }}>{t("Настройки зрителя")}</button>
+          <button onClick={()=>{setTab('feedback');setMenuOpen(false);}}>{t("Сообщить об ошибке")}</button>
+          {canCreator && <button onClick={() => { setMenuOpen(false); void chrome.runtime.sendMessage({ type: 'OPEN_EDITOR', videoId: player.videoId }).catch(() => setError(t('Не удалось открыть редактор. Обнови расширение.'))); }}>{t("Редактор автора ↗")}</button>}
         </FloatingMenu>}
-        <button className="icon-button" title="Свернуть панель" aria-label="Свернуть панель" onClick={() => { setOpen(false); toggleRef.current?.focus(); }}><Icon name="close" /></button>
+        <button className="icon-button" title={t("Свернуть панель")} aria-label={t("Свернуть панель")} onClick={() => { setOpen(false); toggleRef.current?.focus(); }}><Icon name="close" /></button>
         </div>
       </header>
 
@@ -247,50 +251,50 @@ export function App() {
         <h2 className="video-title" title={player.title}>{player.title}</h2>
         <span className="compact-clock">{formatTime(player.time)} / {formatTime(player.duration)}</span>
         </div>
-        {(workspace.dock||workspace.topics)&&<nav className="profile-tools" aria-label="Инструменты режима">
-          {workspace.dock&&<button aria-pressed={tab==='study'} onClick={()=>setTab('study')}>Обзор</button>}
-          {modules.navigation&&<button aria-pressed={tab==='chapters'} onClick={()=>setTab('chapters')}>Главы</button>}
-          {modules.notes&&<button aria-pressed={tab==='notes'} onClick={()=>setTab('notes')}>Заметки</button>}
-          {modules.bookmarks&&<button aria-pressed={tab==='bookmarks'} onClick={()=>setTab('bookmarks')}>Закладки</button>}
+        {(workspace.dock||workspace.topics)&&<nav className="profile-tools" aria-label={t("Инструменты режима")}>
+          {workspace.dock&&<button aria-pressed={tab==='study'} onClick={()=>setTab('study')}>{t("Обзор")}</button>}
+          {modules.navigation&&<button aria-pressed={tab==='chapters'} onClick={()=>setTab('chapters')}>{t("Главы")}</button>}
+          {modules.notes&&<button aria-pressed={tab==='notes'} onClick={()=>setTab('notes')}>{t("Заметки")}</button>}
+          {modules.bookmarks&&<button aria-pressed={tab==='bookmarks'} onClick={()=>setTab('bookmarks')}>{t("Закладки")}</button>}
           {workspace.dock&&modules.range&&<button aria-pressed={tab==='range'} onClick={()=>setTab('range')}>A–B</button>}
-          <button aria-pressed={tab==='seek'} onClick={()=>setTab('seek')}>Точное время</button>
+          <button aria-pressed={tab==='seek'} onClick={()=>setTab('seek')}>{t("Точное время")}</button>
         </nav>}
-        {workspace.topics&&<div className="podcast-controls"><button disabled={!player.available} onClick={()=>jump(readPlayer().time-15)}>−15 сек</button><button disabled={!player.available||!modules.navigation} onClick={()=>topic(-1)} aria-label="Предыдущая тема">← Тема</button><button disabled={!player.available||!modules.navigation} onClick={()=>topic(1)} aria-label="Следующая тема">Тема →</button><button disabled={!player.available} onClick={()=>jump(readPlayer().time+15)}>+15 сек</button></div>}
-        {tab==='seek'&&<section aria-label="Точная перемотка"><h3>Точное время</h3>{seekControls}</section>}
+        {workspace.topics&&<div className="podcast-controls"><button disabled={!player.available} onClick={()=>jump(readPlayer().time-15)}>{t("−15 сек")}</button><button disabled={!player.available||!modules.navigation} onClick={()=>topic(-1)} aria-label={t("Предыдущая тема")}>{t("← Тема")}</button><button disabled={!player.available||!modules.navigation} onClick={()=>topic(1)} aria-label={t("Следующая тема")}>{t("Тема →")}</button><button disabled={!player.available} onClick={()=>jump(readPlayer().time+15)}>{t("+15 сек")}</button></div>}
+        {tab==='seek'&&<section aria-label={t("Точная перемотка")}><h3>{t("Точное время")}</h3>{seekControls}</section>}
         {tab==='feedback'&&<FeedbackPanel/>}
-        {tab==='info'&&canInfo&&<ModuleBoundary key={`info-${player.videoId}`} name="Пояснения автора"><AuthorInfoPanel onSeek={jump}/></ModuleBoundary>}
-        {tab==='study'&&modules.navigation&&<ModuleBoundary key={`study-${player.videoId}`} name="Учебная навигация"><details className="study-chapters" open><summary>Главы видео</summary><ChapterTree chapters={chapters} time={player.time} duration={player.duration} onSeek={jump} disabled={!player.available} showTimeline={false} expandAll={preferences.expandAll}/></details></ModuleBoundary>}
+        {tab==='info'&&canInfo&&<ModuleBoundary key={`info-${player.videoId}`} name={t("Пояснения автора")}><AuthorInfoPanel onSeek={jump}/></ModuleBoundary>}
+        {tab==='study'&&modules.navigation&&<ModuleBoundary key={`study-${player.videoId}`} name={t("Учебная навигация")}><details className="study-chapters" open><summary>{t("Главы видео")}</summary><ChapterTree chapters={chapters} time={player.time} duration={player.duration} onSeek={jump} disabled={!player.available} showTimeline={false} expandAll={preferences.expandAll}/></details></ModuleBoundary>}
         {!player.available && <p className="status">{status}</p>}
-        {playback.resume&&playback.resume.videoId===player.videoId&&<div className="resume-offer"><button onClick={()=>resumeSavedPosition()}>Продолжить с {formatTime(playback.resume.time)}</button><button aria-label="Не восстанавливать позицию" onClick={dismissResume}>×</button></div>}
-        {loop && <button className="loop-status" onClick={() => setLoop(null)} aria-label="Остановить повтор">↻ {formatTime(loop.start)}–{formatTime(loop.end)}<span>Остановить ×</span></button>}
-        {tab !== 'chapters' && !workspace.dock && !workspace.topics && <button className="back-to-chapters" onClick={() => setTab('chapters')}>← Главы</button>}
-        {tab === 'settings' && <section className="viewer-settings" aria-label="Настройки зрителя">
-        <h3>Настройки зрителя</h3>
+        {playback.resume&&playback.resume.videoId===player.videoId&&<div className="resume-offer"><button onClick={()=>resumeSavedPosition()}>{t("Продолжить с ")}{formatTime(playback.resume.time)}</button><button aria-label={t("Не восстанавливать позицию")} onClick={dismissResume}>×</button></div>}
+        {loop && <button className="loop-status" onClick={() => setLoop(null)} aria-label={t("Остановить повтор")}>↻ {formatTime(loop.start)}–{formatTime(loop.end)}<span>{t("Остановить ×")}</span></button>}
+        {tab !== 'chapters' && !workspace.dock && !workspace.topics && <button className="back-to-chapters" onClick={() => setTab('chapters')}>{t("← Главы")}</button>}
+        {tab === 'settings' && <section className="viewer-settings" aria-label={t("Настройки зрителя")}>
+        <h3>{t("Настройки зрителя")}</h3>
         <SettingsSearch/>
-        <button className="text-button" onClick={()=>window.dispatchEvent(new Event('yte:open-onboarding'))}>Пройти первичную настройку</button>
-        <details><summary>Модули расширения</summary><ModuleBoundary name="Модули"><ModulesPanel /></ModuleBoundary></details>
-        <label className="toggle-setting"><span>Показывать таймлайн</span><input type="checkbox" checked={preferences.showTimeline} onChange={event => updatePreferences({ ...preferences, showTimeline: event.target.checked })} /></label>
-        <details><summary>Главы и Focus Zoom</summary><NavigationOptions/></details>
-        <details><summary>Оформление и свой UI</summary><ModuleBoundary name="Оформление"><AppearancePanel /></ModuleBoundary></details>
-        <details><summary>Язык и локализация</summary><ModuleBoundary name="Язык"><LanguagePanel/></ModuleBoundary></details>
-        <details><summary>Для продвинутых</summary>
-        <details><summary>Разметка автора из сервиса</summary><ModuleBoundary name="Разметка автора"><PublicationStatus/></ModuleBoundary></details>
-        <details><summary>Просмотр и горячие клавиши</summary><ModuleBoundary name="Просмотр и клавиши"><PlaybackPanel /></ModuleBoundary></details>
-        <details><summary>Резервные копии</summary><ModuleBoundary name="Резервные копии"><DataPanel /></ModuleBoundary></details>
-        </details><button className="text-button" onClick={()=>setTab('seek')}>Открыть точную перемотку</button><p className="helper">Настройки сохраняются на этом устройстве.</p></section>}
+        <button className="text-button" onClick={()=>window.dispatchEvent(new Event('yte:open-onboarding'))}>{t("Пройти первичную настройку")}</button>
+        <details><summary>{t("Модули расширения")}</summary><ModuleBoundary name={t("Модули")}><ModulesPanel /></ModuleBoundary></details>
+        <label className="toggle-setting"><span>{t("Показывать таймлайн")}</span><input type="checkbox" checked={preferences.showTimeline} onChange={event => updatePreferences({ ...preferences, showTimeline: event.target.checked })} /></label>
+        <details><summary>{t("Главы и Focus Zoom")}</summary><NavigationOptions/></details>
+        <details><summary>{t("Оформление и свой UI")}</summary><ModuleBoundary name={t("Оформление")}><AppearancePanel /></ModuleBoundary></details>
+        <details><summary>{t("Язык и локализация")}</summary><ModuleBoundary name={t("Язык")}><LanguagePanel/></ModuleBoundary></details>
+        <details><summary>{t("Для продвинутых")}</summary>
+        <details><summary>{t("Разметка автора из сервиса")}</summary><ModuleBoundary name={t("Разметка автора")}><PublicationStatus/></ModuleBoundary></details>
+        <details><summary>{t("Просмотр и горячие клавиши")}</summary><ModuleBoundary name={t("Просмотр и клавиши")}><PlaybackPanel /></ModuleBoundary></details>
+        <details><summary>{t("Резервные копии")}</summary><ModuleBoundary name={t("Резервные копии")}><DataPanel /></ModuleBoundary></details>
+        </details><button className="text-button" onClick={()=>setTab('seek')}>{t("Открыть точную перемотку")}</button><p className="helper">{t("Настройки сохраняются на этом устройстве.")}</p></section>}
 
-        {tab === 'chapters' && modules.navigation && <ModuleBoundary key={player.videoId || 'none'} name="Главы"><ChapterSection key={player.videoId || 'none'} player={player} onSeek={jump} preferences={preferences} allowCreator={canCreator} /></ModuleBoundary>}
-        {tab === 'chapters' && !modules.navigation && <p className="helper">Навигация отключена. Включить её можно в настройках модулей.</p>}
-        {(tab === 'notes' || workspace.dock) && canNotes && <div hidden={tab!=='notes' && tab!=='study'}><ModuleBoundary key={player.videoId || 'none'} name="Заметки"><NotesPanel key={player.videoId || 'none'} player={player} onSeek={jump} range={selectedRange} onReplay={range => { if(modules.range)setLoop(range);else setNotice('Включи модуль «Повтор A–B» в настройках.'); }} /></ModuleBoundary></div>}
-        {tab === 'range' && canRange && <ModuleBoundary key={player.videoId || 'none'} name="Повтор фрагмента"><RangePanel key={player.videoId || 'none'} player={player} active={loop} onStart={setLoop} onStop={() => setLoop(null)} draft={rangeDraft?.videoId === player.videoId ? rangeDraft : null} onDraft={draft => setRangeDraft({ videoId: player.videoId, ...draft })} /></ModuleBoundary>}
-        {tab === 'bookmarks' && canBookmarks && <ModuleBoundary key={player.videoId || 'none'} name="Закладки"><BookmarksPanel key={player.videoId || 'none'} player={player} range={selectedRange} onSeek={jump} onReplay={range => { if(modules.range)setLoop(range);else setNotice('Включи модуль «Повтор A–B» в настройках.'); }} /></ModuleBoundary>}
-        {linkFallback&&<label className="helper">Ссылка на текущий момент<input aria-label="Ссылка на текущий момент" value={linkFallback} readOnly onFocus={event=>event.target.select()}/></label>}
-        {playback.error&&<p className="error" role="alert">{playback.error}</p>}
-        <div className="messages" aria-live="polite">{error && <p className="error" role="alert">{error}</p>}{notice && <p className="notice">{notice}</p>}</div>
+        {tab === 'chapters' && modules.navigation && <ModuleBoundary key={player.videoId || 'none'} name={t("Главы")}><ChapterSection key={player.videoId || 'none'} player={player} onSeek={jump} preferences={preferences} allowCreator={canCreator} /></ModuleBoundary>}
+        {tab === 'chapters' && !modules.navigation && <p className="helper">{t("Навигация отключена. Включить её можно в настройках модулей.")}</p>}
+        {(tab === 'notes' || workspace.dock) && canNotes && <div hidden={tab!=='notes' && tab!=='study'}><ModuleBoundary key={player.videoId || 'none'} name={t("Заметки")}><NotesPanel key={player.videoId || 'none'} player={player} onSeek={jump} range={selectedRange} onReplay={range => { if(modules.range)setLoop(range);else setNotice(t('Включи модуль «Повтор A–B» в настройках.')); }} /></ModuleBoundary></div>}
+        {tab === 'range' && canRange && <ModuleBoundary key={player.videoId || 'none'} name={t("Повтор фрагмента")}><RangePanel key={player.videoId || 'none'} player={player} active={loop} onStart={setLoop} onStop={() => setLoop(null)} draft={rangeDraft?.videoId === player.videoId ? rangeDraft : null} onDraft={draft => setRangeDraft({ videoId: player.videoId, ...draft })} /></ModuleBoundary>}
+        {tab === 'bookmarks' && canBookmarks && <ModuleBoundary key={player.videoId || 'none'} name={t("Закладки")}><BookmarksPanel key={player.videoId || 'none'} player={player} range={selectedRange} onSeek={jump} onReplay={range => { if(modules.range)setLoop(range);else setNotice(t('Включи модуль «Повтор A–B» в настройках.')); }} /></ModuleBoundary>}
+        {linkFallback&&<label className="helper">{t("Ссылка на текущий момент")}<input aria-label={t("Ссылка на текущий момент")} value={linkFallback} readOnly onFocus={event=>event.target.select()}/></label>}
+        {playback.error&&<p className="error" role="alert">{t(playback.error)}</p>}
+        <div className="messages" aria-live="polite">{error && <p className="error" role="alert">{t(error)}</p>}{notice && <p className="notice">{t(notice)}</p>}</div>
       </div>
     </section>}
-    {!open&&playback.resume&&playback.resume.videoId===player.videoId&&<div className="resume-offer floating-resume"><button onClick={()=>resumeSavedPosition()}>Продолжить с {formatTime(playback.resume.time)}</button><button aria-label="Не восстанавливать позицию" onClick={dismissResume}>×</button></div>}
-    {!open && loop && <button className="loop-floating-stop" onClick={() => setLoop(null)} aria-label="Остановить повтор">↻ {formatTime(loop.start)}–{formatTime(loop.end)} · Стоп</button>}
-    <button ref={toggleRef} style={launcherDrag.style} title="Перетащи кнопку в удобное место" onPointerMove={launcherDrag.move} onPointerUp={launcherDrag.up} onPointerCancel={launcherDrag.cancel} className={`launcher ${open ? 'is-open' : ''}`} aria-label={open ? 'Свернуть Enhanced YouTube+' : 'Открыть Enhanced YouTube+'} aria-expanded={open} aria-controls="yte-panel" onPointerEnter={event=>{if(openOnHover&&!open&&event.pointerType==='mouse'){cancelHover();hoverTimer.current=window.setTimeout(()=>setOpen(true),350);}}} onPointerLeave={cancelHover} onPointerDown={event=>{cancelHover();launcherDrag.down(event);}} onClick={() => {if(launcherDrag.consume())return;cancelHover();setOpen(value => !value);}}><Icon name="bookmark" /><span>Enhanced YouTube<span className="accent">+</span></span><span className="launcher-dot" /></button>
+    {!open&&playback.resume&&playback.resume.videoId===player.videoId&&<div className="resume-offer floating-resume"><button onClick={()=>resumeSavedPosition()}>{t("Продолжить с ")}{formatTime(playback.resume.time)}</button><button aria-label={t("Не восстанавливать позицию")} onClick={dismissResume}>×</button></div>}
+    {!open && loop && <button className="loop-floating-stop" onClick={() => setLoop(null)} aria-label={t("Остановить повтор")}>↻ {formatTime(loop.start)}–{formatTime(loop.end)}{t(" · Стоп")}</button>}
+    <button ref={toggleRef} style={launcherDrag.style} title={t("Перетащи кнопку в удобное место")} onPointerMove={launcherDrag.move} onPointerUp={launcherDrag.up} onPointerCancel={launcherDrag.cancel} className={`launcher ${open ? 'is-open' : ''}`} aria-label={open ? t('Свернуть Enhanced YouTube+') : t('Открыть Enhanced YouTube+')} aria-expanded={open} aria-controls="yte-panel" onPointerEnter={event=>{if(openOnHover&&!open&&event.pointerType==='mouse'){cancelHover();hoverTimer.current=window.setTimeout(()=>setOpen(true),350);}}} onPointerLeave={cancelHover} onPointerDown={event=>{cancelHover();launcherDrag.down(event);}} onClick={() => {if(launcherDrag.consume())return;cancelHover();setOpen(value => !value);}}><Icon name="bookmark" /><span>Enhanced YouTube<span className="accent">+</span></span><span className="launcher-dot" /></button>
   </div>;
 }

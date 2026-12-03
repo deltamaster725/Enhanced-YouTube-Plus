@@ -1,3 +1,4 @@
+import {t} from './interface-locale';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { getVideo, readPlayer } from './player';
@@ -48,6 +49,6 @@ export function VisualLayer(){
   const overlay=project?{...project,elements:visible.filter(item=>!item.placement||item.placement==='overlay')}:null;
   return target && project && project.videoId===player.videoId && language && clock.available && geometry.width>0?createPortal(<>
     <div data-ui="visual-localization" lang={language} style={{position:'absolute',...geometry,pointerEvents:'none'}}><VisualElements project={overlay!} language={language} time={clock.time} height={geometry.height} fallback={settings.fallback} onDismiss={id=>void dismiss(id)}/></div>
-    {(['left','right'] as const).map(side=>regions[side]>0&&<aside key={side} data-note-side={side} aria-label={side==='left'?'Пояснения слева от видео':'Пояснения справа от видео'} lang={language} style={{position:'absolute',[side]:0,top:8,bottom:76,width:regions[side],overflow:'auto',boxSizing:'border-box',padding:6,pointerEvents:'auto',display:'flex',flexDirection:'column',gap:8}}>{visible.filter(item=>item.placement===side).map(item=><VisualNote key={item.id} item={item} project={project} language={language} fallback={settings.fallback} height={geometry.height} side onDismiss={()=>void dismiss(item.id)}/>)}</aside>)}
+    {(['left','right'] as const).map(side=>regions[side]>0&&<aside key={side} data-note-side={side} aria-label={side==='left'?t('Пояснения слева от видео'):t('Пояснения справа от видео')} lang={language} style={{position:'absolute',[side]:0,top:8,bottom:76,width:regions[side],overflow:'auto',boxSizing:'border-box',padding:6,pointerEvents:'auto',display:'flex',flexDirection:'column',gap:8}}>{visible.filter(item=>item.placement===side).map(item=><VisualNote key={item.id} item={item} project={project} language={language} fallback={settings.fallback} height={geometry.height} side onDismiss={()=>void dismiss(item.id)}/>)}</aside>)}
   </>,target):null;
 }

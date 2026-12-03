@@ -1,6 +1,6 @@
 {
   "channel": "edge",
-  "publicationEndpoint": null,
+  "publicationEndpoint": "https://enhanced-youtube-plus.enhancedyoutube.workers.dev",
   "privacyUrl": "https://seldom-skillful-bowling.tilda.ws/privacy",
   "helpUrl": "https://seldom-skillful-bowling.tilda.ws/help",
   "supportUrl": null,

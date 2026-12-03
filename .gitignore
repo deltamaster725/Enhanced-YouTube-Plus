@@ -35,3 +35,6 @@ store/assets/manifest.json
 .dev.vars
 .dev.vars.*
 .wrangler/
+
+# In-progress translation checkpoints
+public/locales/*.tmp

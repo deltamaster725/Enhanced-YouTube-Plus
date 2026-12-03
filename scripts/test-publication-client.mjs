@@ -14,3 +14,10 @@ data['yte:publication-settings:v1'].enabled=false;await assert.rejects(api.publi
 data['yte:author-token:v1:https://example.com:abcdefghijk']={token:'SECRET',marker:'MARKER'};const backup=api.makeBackup(data);assert.equal(Object.keys(backup.entries).length,0);
 allowed=false;data['yte:publication-settings:v1']={broken:true};await api.publicationRequest({type:'PUBLICATION_CONFIGURE',settings:{endpoint:'https://example.com',enabled:false}},true);assert.equal(data['yte:publication-settings:v1'].enabled,false);
 console.log('PASS: endpoint restrictions, optional permission enforcement, content cannot perform author actions, disabled service sends no requests, deletion revision and secret exclusion from backup.');
+
+allowed=true;data['yte:publication-settings:v1']={endpoint:'https://example.com',enabled:true};
+globalThis.fetch=async()=>new Response(JSON.stringify({error:'Add the exact verification line to this video description.'}),{status:403});
+await assert.rejects(api.publicationRequest({type:'PUBLICATION_READ',videoId:'abcdefghijk'},false),/YouTube Studio/);
+globalThis.fetch=async()=>new Response(JSON.stringify({error:'Too many requests.'}),{status:429});
+await assert.rejects(api.publicationRequest({type:'PUBLICATION_READ',videoId:'abcdefghijk'},false),/минуту/);
+console.log('PASS: shared service verification and throttling errors have localizable user instructions.');

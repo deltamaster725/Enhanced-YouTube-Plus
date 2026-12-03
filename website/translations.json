@@ -1,0 +1,653 @@
+{
+  "Возможности": {
+    "en": "Features",
+    "es": "Funciones"
+  },
+  "Статус проекта": {
+    "en": "Project status",
+    "es": "Estado del proyecto"
+  },
+  "Поддержка": {
+    "en": "Support",
+    "es": "Soporte"
+  },
+  "Независимое браузерное расширение": {
+    "en": "Independent browser extension",
+    "es": "Extensión de navegador independiente"
+  },
+  "Больше смысла в каждом": {
+    "en": "Get more from every",
+    "es": "Aprovecha cada"
+  },
+  "просмотре": {
+    "en": "video you watch",
+    "es": "vídeo que ves"
+  },
+  "Главы и подглавы, заметки и оформление YouTube под себя": {
+    "en": "Chapters, subchapters, notes, and your own YouTube appearance",
+    "es": "Capítulos, subcapítulos, notas y un YouTube a tu gusto"
+  },
+  "Версия 1.0 доступна на GitHub. Скачайте ZIP, распакуйте в постоянную папку и выберите extension в «Загрузить распакованное» на странице расширений браузера.": {
+    "ru": "Версия 2.0 доступна на GitHub: 113 языков интерфейса и общий сервис авторских глав и пояснений по желанию. Скачайте ZIP, распакуйте в постоянную папку и выберите extension в «Загрузить распакованное» на странице расширений браузера.",
+    "en": "Version 2.0 is available on GitHub: 113 interface languages and an optional shared service for author chapters and annotations. Download the ZIP, extract it to a permanent folder, and select extension using Load unpacked on your browser’s extensions page.",
+    "es": "La versión 2.0 está disponible en GitHub: 113 idiomas de interfaz y un servicio compartido opcional para capítulos y anotaciones de autores. Descarga el ZIP, extráelo en una carpeta permanente y selecciona extension con Cargar descomprimida en la página de extensiones del navegador."
+  },
+  "Открыть GitHub ↗": {
+    "en": "Open GitHub ↗",
+    "es": "Abrir GitHub ↗"
+  },
+  "Три опоры расширения: навигация по видео, личные записи с привязкой ко времени и точный повтор нужного отрезка.": {
+    "en": "Three essentials: video navigation, personal timestamped notes, and precise segment repeat.",
+    "es": "Tres funciones esenciales: navegación por el vídeo, notas personales con marcas de tiempo y repetición precisa de fragmentos."
+  },
+  "Макет интерфейса": {
+    "en": "Interface mockup",
+    "es": "Maqueta de la interfaz"
+  },
+  "Зум шкалы": {
+    "en": "Timeline zoom",
+    "es": "Zoom de la línea de tiempo"
+  },
+  "Вступление": {
+    "en": "Introduction",
+    "es": "Introducción"
+  },
+  "Зачем это видео": {
+    "en": "Why this video",
+    "es": "El propósito del vídeo"
+  },
+  "Главный пример": {
+    "en": "Main example",
+    "es": "Ejemplo principal"
+  },
+  "Разбор по частям": {
+    "en": "Step-by-step breakdown",
+    "es": "Análisis por partes"
+  },
+  "Первая часть": {
+    "en": "Part one",
+    "es": "Primera parte"
+  },
+  "Вторая часть": {
+    "en": "Part two",
+    "es": "Segunda parte"
+  },
+  "Итоги": {
+    "en": "Summary",
+    "es": "Resumen"
+  },
+  "Пример": {
+    "en": "Example",
+    "es": "Ejemplo"
+  },
+  "Разбор": {
+    "en": "Breakdown",
+    "es": "Análisis"
+  },
+  "Часть 1": {
+    "en": "Part 1",
+    "es": "Parte 1"
+  },
+  "Часть 2": {
+    "en": "Part 2",
+    "es": "Parte 2"
+  },
+  "Вопросы": {
+    "en": "Questions",
+    "es": "Preguntas"
+  },
+  "Финал": {
+    "en": "Conclusion",
+    "es": "Conclusión"
+  },
+  "Заметка на 12:30": {
+    "en": "Note at 12:30",
+    "es": "Nota en 12:30"
+  },
+  "Закладка на 18:44": {
+    "en": "Bookmark at 18:44",
+    "es": "Marcador en 18:44"
+  },
+  "Повтор A–B: 15:41 → 17:05": {
+    "en": "A–B repeat: 15:41 → 17:05",
+    "es": "Repetición A–B: 15:41 → 17:05"
+  },
+  "Дерево глав на шкале": {
+    "en": "Chapter tree on the timeline",
+    "es": "Árbol de capítulos en la línea de tiempo"
+  },
+  "Главы и подглавы складываются в дерево и подписываются прямо на временной шкале. Три режима зума переключают масштаб: от общего вида ролика до точной приближенной нарезки.": {
+    "en": "Chapters and subchapters form a tree and appear directly on the timeline. Three zoom modes take you from the whole video to a detailed view of a section.",
+    "es": "Los capítulos y subcapítulos forman un árbol y aparecen en la línea de tiempo. Tres modos de zoom permiten pasar de la vista general del vídeo al detalle de un fragmento."
+  },
+  "Заметки и закладки": {
+    "en": "Notes and bookmarks",
+    "es": "Notas y marcadores"
+  },
+  "Каждая запись привязана к конкретной секунде видео. Клик по метке на шкале возвращает к нужному месту, а список заметок открывается рядом с плеером.": {
+    "en": "Each entry is linked to a specific moment. Click a timeline marker to return to it, and open your notes beside the player.",
+    "es": "Cada entrada está vinculada a un momento concreto. Pulsa una marca para volver a él y abre tus notas junto al reproductor."
+  },
+  "Повтор A–B и сохранение позиции": {
+    "en": "A–B repeat and playback position",
+    "es": "Repetición A–B y posición de reproducción"
+  },
+  "Отрезок между точками A и B крутится столько раз, сколько нужно. Место просмотра запоминается и восстанавливается, когда вы возвращаетесь к ролику.": {
+    "en": "Repeat the section between A and B as often as you need. Your playback position is remembered for when you return.",
+    "es": "Repite el fragmento entre A y B tantas veces como quieras. La posición de reproducción se guarda para cuando vuelvas."
+  },
+  "Оформление всего YouTube": {
+    "en": "Appearance across YouTube",
+    "es": "Diseño en todo YouTube"
+  },
+  "Цвета, фон, прозрачность и обводки задаются один раз и применяются к сайту и к панели расширения вместе — вы видите цельную картину, а не два разных набора настроек.": {
+    "en": "Set colors, background, opacity, and outlines once. They apply to YouTube and the extension panel together for a consistent look.",
+    "es": "Configura una vez los colores, el fondo, la opacidad y los bordes. Se aplican tanto a YouTube como al panel de la extensión para mantener un diseño coherente."
+  },
+  "Один набор настроек": {
+    "en": "One set of settings",
+    "es": "Una sola configuración"
+  },
+  "Выбранные цвета, фон, степень прозрачности и обводки применяются к интерфейсу сайта и к панели расширения одновременно.": {
+    "en": "Your colors, background, opacity, and outlines apply to the site and extension panel at the same time.",
+    "es": "Los colores, el fondo, la opacidad y los bordes se aplican al sitio y al panel de la extensión al mismo tiempo."
+  },
+  "Стандартный вид возвращается без удаления": {
+    "en": "Restore the default look without losing data",
+    "es": "Recupera el aspecto original sin perder datos"
+  },
+  "Можно вернуть исходное оформление YouTube — главы, заметки и закладки останутся на месте, ничего не сотрётся.": {
+    "en": "Restore the original YouTube appearance while keeping your chapters, notes, and bookmarks.",
+    "es": "Recupera el aspecto original de YouTube conservando tus capítulos, notas y marcadores."
+  },
+  "После установки ничего не меняется": {
+    "en": "Nothing changes automatically after installation",
+    "es": "Nada cambia automáticamente al instalar"
+  },
+  "Оформление по умолчанию не переключается. Свои настройки вы применяете сами, когда захотите.": {
+    "en": "The default appearance stays in place. Apply your own settings whenever you want.",
+    "es": "Se conserva el aspecto predeterminado. Aplica tu configuración cuando quieras."
+  },
+  "Оформление сайта и панели": {
+    "en": "Site and panel appearance",
+    "es": "Diseño del sitio y del panel"
+  },
+  "макет": {
+    "en": "mockup",
+    "es": "maqueta"
+  },
+  "применяется везде": {
+    "en": "applies everywhere",
+    "es": "se aplica en todas partes"
+  },
+  "Акцент": {
+    "en": "Accent",
+    "es": "Color de acento"
+  },
+  "Прозрачность фона": {
+    "en": "Background transparency",
+    "es": "Transparencia del fondo"
+  },
+  "Обводки и рамки": {
+    "en": "Outlines and borders",
+    "es": "Contornos y bordes"
+  },
+  "Обводки": {
+    "en": "Outlines",
+    "es": "Contornos"
+  },
+  "Тёмный фон": {
+    "en": "Dark background",
+    "es": "Fondo oscuro"
+  },
+  "Светлый фон": {
+    "en": "Light background",
+    "es": "Fondo claro"
+  },
+  "Вернуть стандартный вид": {
+    "en": "Restore the default look",
+    "es": "Restaurar el aspecto original"
+  },
+  "здесь переключается только макет панели на этой странице. В самом расширении возврат к стандартному виду не удаляет ваши записи.": {
+    "en": "only this page’s mockup changes here. Restoring the default appearance in the extension does not delete your records.",
+    "es": "aquí solo cambia la maqueta de esta página. Restaurar el aspecto original en la extensión no elimina tus datos."
+  },
+  "Демонстрация:": {
+    "en": "Demo:",
+    "es": "Demostración:"
+  },
+  "Авторам": {
+    "en": "For creators",
+    "es": "Para creadores"
+  },
+  "Если вы разбираете свои ролики или чужие лекции, расширение превращается в рабочий инструмент: структура, пояснения и выгрузка готового материала.": {
+    "en": "Structure your own videos or study lectures with chapters, annotations, and project exports.",
+    "es": "Organiza tus propios vídeos o estudia conferencias con capítulos, explicaciones y exportación de proyectos."
+  },
+  "Локальный редактор вложенных глав": {
+    "en": "Local nested chapter editor",
+    "es": "Editor local de capítulos anidados"
+  },
+  "Главы складываются в подглавы и уровни внутри них, порядок меняется перетаскиванием. Проект хранится в вашем браузере, без выгрузки на сторонний сервис.": {
+    "ru": "Главы складываются в подглавы и уровни внутри них, порядок меняется перетаскиванием. Проект сохраняется в браузере. Общая публикация включается отдельно.",
+    "en": "Build chapters and nested subchapters, then drag to reorder them. The project is saved in your browser. Shared publication is enabled separately.",
+    "es": "Crea capítulos y subcapítulos anidados y arrástralos para cambiar su orden. El proyecto se guarda en tu navegador. La publicación compartida se activa por separado."
+  },
+  "Экранные пояснения": {
+    "en": "On-screen annotations",
+    "es": "Explicaciones en pantalla"
+  },
+  "Текст может выводиться поверх видео в нужный момент или отдельным блоком рядом с ним — как удобнее читать в конкретной сцене.": {
+    "en": "Show text over the video at the right moment or in a separate block beside it, whichever suits the scene.",
+    "es": "Muestra texto sobre el vídeo en el momento adecuado o en un bloque a su lado, según lo que convenga a cada escena."
+  },
+  "Языковые версии": {
+    "en": "Language versions",
+    "es": "Versiones en otros idiomas"
+  },
+  "У одной главы можно держать несколько языковых вариантов названия и пояснения и переключать их без дублирования проекта.": {
+    "en": "Keep chapter titles and annotations in multiple languages without duplicating the project.",
+    "es": "Guarda títulos y explicaciones en varios idiomas sin duplicar el proyecto."
+  },
+  "Экспорт JSON и глав для описания": {
+    "en": "Export JSON and description chapters",
+    "es": "Exporta JSON y capítulos para la descripción"
+  },
+  "Одним действием выгружается файл проекта, а также готовый список глав с таймкодами — его можно вставить в описание ролика.": {
+    "en": "Export your project file or a ready-to-paste chapter list with timestamps for the video description.",
+    "es": "Exporta el proyecto o una lista de capítulos con marcas de tiempo lista para pegar en la descripción del vídeo."
+  },
+  "Редактор глав": {
+    "en": "Chapter editor",
+    "es": "Editor de capítulos"
+  },
+  "локально": {
+    "en": "local",
+    "es": "local"
+  },
+  "Что показано на экране": {
+    "en": "What is on screen",
+    "es": "Qué aparece en pantalla"
+  },
+  "Язык пояснения": {
+    "en": "Annotation language",
+    "es": "Idioma de la explicación"
+  },
+  "Русский": {
+    "en": "Russian",
+    "es": "Ruso"
+  },
+  "Название главы и пояснение на русском языке.": {
+    "en": "A chapter title and annotation in Russian.",
+    "es": "Un título de capítulo y una explicación en ruso."
+  },
+  "Выводится поверх видео или в блоке рядом с ним": {
+    "en": "Shown over the video or in a block beside it",
+    "es": "Se muestra sobre el vídeo o en un bloque a su lado"
+  },
+  "Экспорт JSON": {
+    "en": "Export JSON",
+    "es": "Exportar JSON"
+  },
+  "Главы для описания": {
+    "en": "Chapters for the description",
+    "es": "Capítulos para la descripción"
+  },
+  "Важное ограничение": {
+    "ru": "ОБЩАЯ РАЗМЕТКА",
+    "en": "SHARED PROJECTS",
+    "es": "PROYECTOS COMPARTIDOS"
+  },
+  "Общего сервера пока нет": {
+    "ru": "Общий сервис по желанию",
+    "en": "Optional shared service",
+    "es": "Servicio compartido opcional"
+  },
+  "Проекты": {
+    "en": "Projects",
+    "es": "Los proyectos"
+  },
+  "— расширение не отправляет ваши главы никуда и не подтягивает чужие. Единственный способ передать материал —": {
+    "ru": "— автор включает общий сервис и подтверждает доступ к видео, а зритель разрешает получение разметки. Для передачи без сервиса доступен",
+    "en": "— the author enables the shared service and verifies access to the video; viewers opt into receiving projects. To share without the service, use",
+    "es": "— el autor activa el servicio compartido y verifica el acceso al vídeo; los espectadores deciden si quieren recibir proyectos. Para compartir sin el servicio, utiliza"
+  },
+  ": вы экспортируете его у себя, другой зритель импортирует у себя.": {
+    "en": ": export the file, then the other viewer imports it.",
+    "es": ": exporta el archivo y la otra persona lo importa."
+  },
+  "не появляются у других зрителей автоматически": {
+    "ru": "доступны другим зрителям после публикации",
+    "en": "are available to other viewers after publication",
+    "es": "están disponibles para otros espectadores tras publicarse"
+  },
+  "перенос файла JSON": {
+    "en": "JSON file transfer",
+    "es": "la transferencia de archivos JSON"
+  },
+  "Начало работы": {
+    "en": "Getting started",
+    "es": "Primeros pasos"
+  },
+  "Никакой регистрации и обязательной настройки: три шага, и расширением можно пользоваться.": {
+    "en": "No registration or mandatory setup. Get started in three steps.",
+    "es": "Sin registro ni configuración obligatoria. Empieza en tres pasos."
+  },
+  "Откройте видео": {
+    "en": "Open a video",
+    "es": "Abre un vídeo"
+  },
+  "Запустите любой ролик на YouTube — расширение подхватит его и покажет доступные возможности. Ничего настраивать заранее не нужно.": {
+    "en": "Open a YouTube video to see the available tools. No setup is required beforehand.",
+    "es": "Abre un vídeo de YouTube para ver las herramientas disponibles. No necesitas configurar nada antes."
+  },
+  "Мастер можно пройти позже": {
+    "en": "Setup can wait",
+    "es": "Puedes configurar más tarde"
+  },
+  "Первый запуск предлагает короткий мастер. Его спокойно можно закрыть: он останется доступен позже, прогресс не потеряется.": {
+    "en": "The first launch offers a short setup guide. Close it anytime and return later without losing progress.",
+    "es": "Al abrir por primera vez verás una guía breve. Puedes cerrarla y volver después sin perder el progreso."
+  },
+  "Резервная копия для переноса из беты": {
+    "en": "Transfer your beta data with a backup",
+    "es": "Transfiere tus datos de la beta con una copia de seguridad"
+  },
+  "Если вы пользовались бета-сборкой, сохраните резервную копию и перенесите записи в новую версию одним файлом.": {
+    "en": "If you used the beta, export a backup and transfer your records to the new version in one file.",
+    "es": "Si usabas la beta, exporta una copia de seguridad y transfiere tus datos a la nueva versión con un solo archivo."
+  },
+  "Цвета, фон и обводки остаются стандартными, пока вы сами не примените свои настройки.": {
+    "en": "Colors, background, and outlines stay unchanged until you apply your own settings.",
+    "es": "Los colores, el fondo y los bordes no cambian hasta que aplicas tu configuración."
+  },
+  "Оформление по умолчанию не меняется.": {
+    "en": "The default appearance stays unchanged.",
+    "es": "Se conserva el aspecto predeterminado."
+  },
+  "ОТКРЫТЫЙ ПРОЕКТ · MIT": {
+    "en": "OPEN SOURCE · MIT",
+    "es": "CÓDIGO ABIERTO · MIT"
+  },
+  "Версия 1.0 на GitHub": {
+    "ru": "Версия 2.0 на GitHub",
+    "en": "Version 2.0 on GitHub",
+    "es": "Versión 2.0 en GitHub"
+  },
+  "Готовая сборка, исходный код и инструкция установки доступны в репозитории проекта.": {
+    "en": "Find the download, source code, and installation guide in the project repository.",
+    "es": "Encuentra el paquete, el código fuente y la guía de instalación en el repositorio del proyecto."
+  },
+  "Установка за несколько шагов": {
+    "en": "Install in a few steps",
+    "es": "Instala en pocos pasos"
+  },
+  "Скачайте Enhanced-YouTube-Plus-1.0.0.zip в GitHub Releases и распакуйте в постоянную папку.": {
+    "ru": "Скачайте Enhanced-YouTube-Plus-2.0.0.zip в GitHub Releases и распакуйте в постоянную папку. Язык выберется автоматически; его можно изменить в любой момент.",
+    "en": "Download Enhanced-YouTube-Plus-2.0.0.zip from GitHub Releases and extract it to a permanent folder. The interface chooses a language automatically; you can change it at any time.",
+    "es": "Descarga Enhanced-YouTube-Plus-2.0.0.zip de GitHub Releases y extráelo en una carpeta permanente. La interfaz elige un idioma automáticamente; puedes cambiarlo cuando quieras."
+  },
+  "Откройте edge://extensions или chrome://extensions и включите «Режим разработчика».": {
+    "en": "Open edge://extensions or chrome://extensions and enable Developer mode.",
+    "es": "Abre edge://extensions o chrome://extensions y activa el Modo de desarrollador."
+  },
+  "Нажмите «Загрузить распакованное» и выберите папку extension.": {
+    "en": "Choose Load unpacked and select the extension folder.",
+    "es": "Pulsa Cargar descomprimida y selecciona la carpeta extension."
+  },
+  "Убедитесь, что расширение включено, и откройте YouTube. Для уже открытой вкладки нажмите значок расширения → «Открыть панель».": {
+    "en": "Make sure the extension is enabled, then open YouTube. For an existing tab, click the extension icon and choose Open panel.",
+    "es": "Comprueba que la extensión esté activada y abre YouTube. Si la pestaña ya estaba abierta, pulsa el icono de la extensión y elige Abrir panel."
+  },
+  "Аккаунт расширения, API-ключи и сервер для личных функций не нужны. Не удаляйте папку после установки. Перед переносом старой версии экспортируйте резервную копию.": {
+    "en": "Local tools need no extension account, API key, or server. Keep the installation folder. Export a backup before moving an older installation.",
+    "es": "Las herramientas locales no necesitan una cuenta de la extensión, una clave API ni un servidor. Conserva la carpeta de instalación y exporta una copia antes de migrar una instalación anterior."
+  },
+  "Проекты и заметки хранятся локально. Авторскую разметку можно передать JSON-файлом; общего сервиса публикаций пока нет.": {
+    "ru": "Личные заметки и настройки остаются в браузере. В 2.0 автор может по желанию опубликовать главы и экранные пояснения через Cloudflare после подтверждения доступа к видео. Зритель отдельно включает общий сервис. Перенос JSON-файлом также доступен.",
+    "en": "Personal notes and settings stay in your browser. In 2.0, an author can optionally publish chapters and on-screen annotations through Cloudflare after verifying access to the video. Viewers enable the shared service separately. JSON transfer remains available.",
+    "es": "Las notas personales y los ajustes permanecen en tu navegador. En 2.0, el autor puede publicar capítulos y anotaciones en pantalla mediante Cloudflare tras verificar el acceso al vídeo. Cada espectador activa el servicio compartido por separado. La transferencia mediante JSON sigue disponible."
+  },
+  "Частые вопросы": {
+    "en": "Frequently asked questions",
+    "es": "Preguntas frecuentes"
+  },
+  "Коротко о данных, аккаунтах и принадлежности проекта.": {
+    "en": "About your data, accounts, and the project.",
+    "es": "Sobre tus datos, las cuentas y el proyecto."
+  },
+  "Ответов нет в списке — напишите в поддержку, ссылка ниже.": {
+    "en": "Can’t find an answer? Contact support using the link below.",
+    "es": "¿No encuentras la respuesta? Contacta con soporte mediante el enlace de abajo."
+  },
+  "Где хранятся мои данные?": {
+    "en": "Where is my data stored?",
+    "es": "¿Dónde se guardan mis datos?"
+  },
+  "Локально,": {
+    "en": "Locally,",
+    "es": "Localmente,"
+  },
+  ". Главы, заметки, закладки и настройки оформления никуда не отправляются, а общего сервера у проекта сейчас нет.": {
+    "ru": ". Личные заметки, закладки и настройки остаются на устройстве. Автор может отдельно опубликовать главы и экранные пояснения через Cloudflare; зритель включает получение разметки по желанию.",
+    "en": ". Personal notes, bookmarks, and settings stay on your device. Authors can separately publish chapters and on-screen annotations through Cloudflare; viewers opt into receiving them.",
+    "es": ". Las notas personales, los marcadores y los ajustes permanecen en tu dispositivo. Los autores pueden publicar capítulos y anotaciones en pantalla mediante Cloudflare; cada espectador decide si quiere recibirlos."
+  },
+  "в вашем браузере": {
+    "en": "in your browser",
+    "es": "en tu navegador"
+  },
+  "Почему превью или таймкоды иногда недоступны?": {
+    "en": "Why are previews or timestamps sometimes unavailable?",
+    "es": "¿Por qué a veces no están disponibles las vistas previas o las marcas de tiempo?"
+  },
+  "Штатное превью и доступность таймкодов": {
+    "en": "Native previews and timestamp availability",
+    "es": "Las vistas previas nativas y las marcas de tiempo"
+  },
+  ": от того, что разрешил автор и как YouTube отдаёт данные. Если для видео чего-то нет, расширение не подменяет это выдуманными значениями.": {
+    "en": ": they depend on the creator’s settings and the data YouTube provides. The extension does not invent missing information.",
+    "es": ": dependen de la configuración del creador y de los datos que proporciona YouTube. La extensión no inventa la información que falta."
+  },
+  "зависят от самого ролика": {
+    "en": "depend on the video",
+    "es": "dependen del vídeo"
+  },
+  "Нужно ли регистрировать отдельный аккаунт?": {
+    "en": "Do I need a separate account?",
+    "es": "¿Necesito una cuenta aparte?"
+  },
+  "Нет.": {
+    "en": "No.",
+    "es": "No."
+  },
+  "— вход, регистрация и восстановление пароля отсутствуют как класс.": {
+    "en": "— there is no extension login, registration, or password reset.",
+    "es": "— no hay inicio de sesión, registro ni recuperación de contraseña en la extensión."
+  },
+  "Отдельный аккаунт расширения не нужен": {
+    "en": "No separate extension account is needed",
+    "es": "No necesitas una cuenta propia de la extensión"
+  },
+  "Это официальный продукт YouTube или Google?": {
+    "en": "Is this an official YouTube or Google product?",
+    "es": "¿Es un producto oficial de YouTube o Google?"
+  },
+  "Нет. Enhanced YouTube+ —": {
+    "en": "No. Enhanced YouTube+ is an",
+    "es": "No. Enhanced YouTube+ es un"
+  },
+  ", не связанный с YouTube и Google. Названия YouTube и Google принадлежат их владельцам.": {
+    "en": ", unaffiliated with YouTube and Google. YouTube and Google names belong to their owners.",
+    "es": ", sin afiliación con YouTube ni Google. Los nombres YouTube y Google pertenecen a sus respectivos propietarios."
+  },
+  "независимый проект": {
+    "en": "independent project",
+    "es": "proyecto independiente"
+  },
+  "Баг, непонятное поведение или идея — пишите напрямую. Формы на этой странице нет: письмо уходит только по вашему решению.": {
+    "en": "Found a bug or have an idea? Contact us directly. This page has no contact form; you choose whether to send an email.",
+    "es": "¿Has encontrado un error o tienes una idea? Escríbenos directamente. Esta página no tiene formulario: tú decides si envías un correo."
+  },
+  "Написать в поддержку": {
+    "en": "Email support",
+    "es": "Escribir a soporte"
+  },
+  "Отчёт о проблеме": {
+    "en": "Problem report",
+    "es": "Informe de un problema"
+  },
+  "Расширение формирует": {
+    "en": "The extension creates",
+    "es": "La extensión crea"
+  },
+  "с описанием ситуации.": {
+    "en": "describing the problem.",
+    "es": "con una descripción del problema."
+  },
+  "файл отчёта": {
+    "en": "a report file",
+    "es": "un archivo de informe"
+  },
+  "Вы": {
+    "en": "You",
+    "es": "Tú"
+  },
+  "к себе на устройство.": {
+    "en": "to your device.",
+    "es": "en tu dispositivo."
+  },
+  "скачиваете файл": {
+    "en": "download the file",
+    "es": "descargas el archivo"
+  },
+  "Вы сами": {
+    "en": "You choose to",
+    "es": "Tú decides"
+  },
+  "его письмом на enhancedyoutube@gmail.com.": {
+    "en": "it to enhancedyoutube@gmail.com.",
+    "es": "por correo a enhancedyoutube@gmail.com."
+  },
+  "отправляете": {
+    "en": "email",
+    "es": "enviarlo"
+  },
+  "Ничего не отправляется автоматически: без вашего письма файл остаётся у вас.": {
+    "en": "Nothing is sent automatically. The file stays with you unless you email it.",
+    "es": "No se envía nada automáticamente. El archivo se queda contigo si no lo envías por correo."
+  },
+  "— независимый проект, не официальный продукт YouTube или Google.": {
+    "en": "— an independent project, not an official YouTube or Google product.",
+    "es": "— un proyecto independiente, no un producto oficial de YouTube ni de Google."
+  },
+  "Иллюстрации интерфейса выше — демонстрационные макеты, не снимки настоящего YouTube. Версия 1.0 доступна на GitHub.": {
+    "ru": "Иллюстрации выше — демонстрационные макеты интерфейса. Версия 2.0 доступна на GitHub. Большинство переводов подготовлено автоматически; исправления приветствуются.",
+    "en": "The illustrations above are interface mockups. Version 2.0 is available on GitHub. Most translations are machine-generated; corrections are welcome.",
+    "es": "Las ilustraciones anteriores son maquetas de la interfaz. La versión 2.0 está disponible en GitHub. La mayoría de las traducciones son automáticas; las correcciones son bienvenidas."
+  },
+  "Помощь и перенос данных": {
+    "en": "Help and data transfer",
+    "es": "Ayuda y transferencia de datos"
+  },
+  "Конфиденциальность": {
+    "en": "Privacy",
+    "es": "Privacidad"
+  },
+  "Быстрые ссылки": {
+    "en": "Quick links",
+    "es": "Enlaces rápidos"
+  },
+  "Сиреневый акцент": {
+    "en": "Lilac accent",
+    "es": "Acento lila"
+  },
+  "Бирюзовый акцент": {
+    "en": "Turquoise accent",
+    "es": "Acento turquesa"
+  },
+  "Фиолетовый акцент": {
+    "en": "Purple accent",
+    "es": "Acento violeta"
+  },
+  "Розовый акцент": {
+    "en": "Pink accent",
+    "es": "Acento rosa"
+  },
+  "Светлый акцент": {
+    "en": "Light accent",
+    "es": "Acento claro"
+  },
+  "Выбор акцентного цвета в макете": {
+    "en": "Mockup accent color",
+    "es": "Color de acento de la maqueta"
+  },
+  "Элементы оформления в макете": {
+    "en": "Mockup appearance options",
+    "es": "Opciones de diseño de la maqueta"
+  },
+  "Макет редактора: вложенные главы с таймкодами и индикацией перетаскивания": {
+    "en": "Editor mockup: nested chapters with timestamps and drag handles",
+    "es": "Maqueta del editor: capítulos anidados con marcas de tiempo y controles de arrastre"
+  },
+  "Временная шкала ролика, разделённая на главы: активные главы подсвечены сиреневым и бирюзовым": {
+    "en": "Chapter timeline with active chapters highlighted in lilac and turquoise",
+    "es": "Línea de tiempo con los capítulos activos resaltados en lila y turquesa"
+  },
+  "Иконка: главы на временной шкале": {
+    "en": "Icon: chapters on the timeline",
+    "es": "Icono: capítulos en la línea de tiempo"
+  },
+  "Иконка: заметки и закладки": {
+    "en": "Icon: notes and bookmarks",
+    "es": "Icono: notas y marcadores"
+  },
+  "Иконка: повтор отрезка A–B": {
+    "en": "Icon: A–B segment repeat",
+    "es": "Icono: repetición del fragmento A–B"
+  },
+  "Иконка: настройка цвета и оформления": {
+    "en": "Icon: color and appearance settings",
+    "es": "Icono: ajustes de color y diseño"
+  },
+  "Иконка: возврат стандартного вида": {
+    "en": "Icon: restore the default appearance",
+    "es": "Icono: restaurar el aspecto predeterminado"
+  },
+  "Иконка: плеер без изменений": {
+    "en": "Icon: unchanged player appearance",
+    "es": "Icono: aspecto del reproductor sin cambios"
+  },
+  "Иконка: вложенные главы": {
+    "en": "Icon: nested chapters",
+    "es": "Icono: capítulos anidados"
+  },
+  "Иконка: экранные пояснения": {
+    "en": "Icon: on-screen annotations",
+    "es": "Icono: anotaciones en pantalla"
+  },
+  "Иконка: языковые версии": {
+    "en": "Icon: language versions",
+    "es": "Icono: versiones lingüísticas"
+  },
+  "Иконка: экспорт данных": {
+    "en": "Icon: data export",
+    "es": "Icono: exportación de datos"
+  },
+  "Иконка: плеер YouTube": {
+    "en": "Icon: YouTube player",
+    "es": "Icono: reproductor de YouTube"
+  },
+  "Иконка: локальное хранение данных": {
+    "en": "Icon: local data storage",
+    "es": "Icono: almacenamiento local de datos"
+  },
+  "Иконка: отчёт о проблеме": {
+    "en": "Icon: problem report",
+    "es": "Icono: informe de un problema"
+  },
+  "Ползунок прозрачности: значение 64 процента": {
+    "en": "Transparency slider: 64 percent",
+    "es": "Control de transparencia: 64 por ciento"
+  }
+}

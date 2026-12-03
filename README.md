@@ -1,51 +1,67 @@
 # Enhanced YouTube+
 
-Главы и подглавы, заметки и оформление YouTube под себя. Браузерное расширение с открытым исходным кодом под MIT.
+Version 2.0 source. An open-source browser extension for nested chapters, timestamped notes, playback tools, and a personalized YouTube interface. Licensed under MIT.
 
-**[Сайт проекта](https://seldom-skillful-bowling.tilda.ws/)** · [Помощь](https://seldom-skillful-bowling.tilda.ws/help) · [Конфиденциальность](https://seldom-skillful-bowling.tilda.ws/privacy)
+[Website](https://seldom-skillful-bowling.tilda.ws/) · [Help](https://seldom-skillful-bowling.tilda.ws/help) · [Privacy](https://seldom-skillful-bowling.tilda.ws/privacy) · [Downloads](https://github.com/deltamaster725/Enhanced-YouTube-Plus/releases/latest)
 
-## Скачать и установить
+## Install
 
-Расширение распространяется через [GitHub Releases](https://github.com/deltamaster725/Enhanced-YouTube-Plus/releases/latest). Скачайте Enhanced-YouTube-Plus-1.0.0.zip и распакуйте в постоянную папку.
+1. Download the extension ZIP from [GitHub Releases](https://github.com/deltamaster725/Enhanced-YouTube-Plus/releases/latest) and extract it to a permanent folder.
+2. Open `edge://extensions` or `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked**. Select the `extension` folder inside the extracted archive.
+3. Open YouTube. For an existing tab, click the extension icon and choose **Open panel**. Button labels follow your selected interface language.
 
-1. Откройте edge://extensions (Edge) или chrome://extensions (Chrome).
-2. Включите «Режим разработчика» → «Загрузить распакованное» → выберите папку extension из архива.
-3. Откройте YouTube. Если вкладка уже открыта — нажмите значок расширения → «Открыть панель».
+Keep the extracted folder. To update, replace its files and click **Reload** on the extension card. Save any unsaved editor changes before refreshing YouTube. Export a backup before switching to a separate installation: different extension IDs have separate storage.
 
-Аккаунт расширения, ключи и сервер не нужны. Режим разработчика нужен только для установки вне магазина. Не удаляйте папку после установки. Обновляя, замените файлы в той же папке и нажмите «Перезагрузить» на карточке расширения; личные данные сохраняются.
+No extension account or API key is required for local use. GitHub is the distribution channel. Downloaded packages are installed manually.
 
-## Возможности
+## Features
 
-- Дерево глав и подглав на временной шкале, увеличение шкалы, переходы по таймкодам.
-- Заметки, закладки, повтор A–B и сохранение позиции просмотра.
-- Палитра, фон, прозрачность и обводки для всего поддерживаемого YouTube и панели расширения вместе.
-- Редактор авторских глав, языков и экранных пояснений.
-- Локальные резервные копии и перенос JSON.
+- Nested chapters on the player timeline, expandable chapter trees, timeline zoom, and precise seeking.
+- Timestamped notes, bookmarks, A–B repeat, and playback position recovery.
+- Optional colors, backgrounds, transparency, and outlines across supported YouTube pages and the extension panel.
+- Author tools for chapter projects, timed overlays, and translated video annotations.
+- Local JSON backups and project transfer.
+- Automatic interface language selection, a persistent manual choice, and bundled language packs for 113 language options.
 
-Оформление по умолчанию сохраняется, настройка необязательна. **Общий сервис проектов пока не подключён**: разметка не появляется у других зрителей автоматически; используйте JSON и главы в описании. Код server/ открыт для разработки и самостоятельного размещения, работающий публичный сервер этим не обещается.
+Language packs are prepared offline; the extension does not send your text to a translation service. Many translations are machine-generated. Corrections are welcome through GitHub Issues or pull requests.
 
-## Быстрый запуск
+Personal notes, bookmarks, and appearance settings stay in local browser storage. Site customization is optional.
 
-После установки откройте YouTube — инструменты появятся на странице. Нажатие значка расширения автоматически подключает уже открытую вкладку; кнопка «Открыть панель» показывает инструменты. На другом сайте эта кнопка откроет YouTube. Регистрация, ключи и обязательный мастер не нужны. Если вкладка ещё использует старую версию, сохраните правки и обновите её по предложению расширения.
+## Shared author projects
 
-Готовый архив доступен в GitHub Releases; сборка из исходников нужна только разработчикам.
+The source includes a Cloudflare Workers + D1 service for author projects. Author publication requires a temporary verification line in the video's YouTube description. Viewers opt into connecting to the service; the service receives video IDs and network addresses. Personal viewer notes are not published.
 
-## Сборка и установка
+Version 2.0 connects to the configured Cloudflare service after you opt in. Viewers can enable it directly in the panel's author-project section; opening the author editor is optional. Older 1.0.0 downloads use local projects and JSON transfer. Installing new source files does not update a previously downloaded ZIP. Video verification through the YouTube Data API requires a public or unlisted video; private projects can still be edited and exported locally. See [the Cloudflare deployment guide](server/cloudflare/README.md) and [publication protocol](docs/PUBLICATION-SERVER.md).
 
-Нужны Node.js24 и pnpm10.32.1. Платные API-ключи для локальных функций не нужны.
+## Build from source
+
+Use Node.js 24 and pnpm 10.32.1:
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm run check
 ```
 
-В Edge откройте edge://extensions, в Chrome — chrome://extensions. Включите режим разработчика, выберите «Загрузить распакованное» и папку dist. Откройте YouTube или нажмите значок расширения на уже открытой вкладке. Перед переносом старой установки экспортируйте резервную копию: у разных установок отдельные ID/хранилища.
+Load `dist` as an unpacked extension using the steps above. This development build allows a custom publication service. For a distribution build with the configured service and restricted optional host permissions:
 
-Профиль распространения с минимальными разрешениями: `node scripts/build-store.mjs`, затем `node scripts/check-store.mjs`. Имя build-store историческое; публикация выполняется в GitHub Releases.
+```sh
+node scripts/build-store.mjs
+node scripts/check-store.mjs
+```
 
-## Разработка
+On Windows, create the installable GitHub archive with:
 
-src/ — TypeScript/React и модели; public/ — ресурсы; scripts/ — сборка и проверки; server/ — необязательный сервис; store/ — открытая конфигурация и карточки; docs/ — пользовательские руководства.
+```powershell
+./scripts/package-github.ps1
+```
+
+A development preview can be built with `./scripts/package-github.ps1 -Preview`. Release packaging requires complete bundled translations for every language offered by the picker. Preview archives are labeled separately and may have incomplete language packs.
+
+The `build-store` name is historical; release downloads are distributed through GitHub. The build prints the output directory. Output directories must be empty.
+
+## Development
+
+`src/` contains TypeScript, React, and data models; `public/` contains extension resources; `scripts/` contains build and validation tools; `server/` contains publication backends; `store/` contains public distribution configuration; `docs/` contains user and developer guides.
 
 ```sh
 pnpm run typecheck
@@ -53,14 +69,18 @@ pnpm run test:chapters
 pnpm run test:data
 pnpm run test:creator
 pnpm run test:publication-client
+node server/build.mjs
+node scripts/test-cloudflare.mjs
 ```
 
-Браузерные сценарии требуют отдельно доступного Playwright и браузера. См. [CONTRIBUTING.md](CONTRIBUTING.md), [сервер](docs/PUBLICATION-SERVER.md). Изолированные проверки не гарантируют совместимость со всеми изменениями YouTube.
+Browser integration checks require an available browser and the relevant tooling. Unit checks cannot guarantee compatibility with every future YouTube change. See [CONTRIBUTING.md](CONTRIBUTING.md) and [interface language maintenance](docs/INTERFACE-LANGUAGES.md).
 
-## Поддержка и участие
+## Support
 
-[GitHub Issues](https://github.com/deltamaster725/Enhanced-YouTube-Plus/issues) или enhancedyoutube@gmail.com. Если создание Issue недоступно, используйте почту. Не прикладывайте пароли, коды или личные резервные копии. Исправления приветствуются через pull request; уязвимости — по [SECURITY.md](SECURITY.md).
+Use [GitHub Issues](https://github.com/deltamaster725/Enhanced-YouTube-Plus/issues) or enhancedyoutube@gmail.com. Do not attach passwords, verification tokens, API keys, or private backups. Pull requests are welcome. Report security issues according to [SECURITY.md](SECURITY.md).
 
-## Лицензия
+## License
 
-[MIT](LICENSE); [сторонние компоненты](THIRD-PARTY-NOTICES.txt). Независимый проект, не официальный продукт YouTube или Google.
+[MIT](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.txt).
+
+Independent project; not an official YouTube or Google product.
