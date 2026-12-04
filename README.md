@@ -6,9 +6,13 @@ Version 2.0 source. An open-source browser extension for nested chapters, timest
 
 ## Install
 
-1. Download the extension ZIP from [GitHub Releases](https://github.com/deltamaster725/Enhanced-YouTube-Plus/releases/latest) and extract it to a permanent folder.
+1. [Download the installable ZIP](https://github.com/deltamaster725/Enhanced-YouTube-Plus/releases/latest/download/Enhanced-YouTube-Plus-2.0.0.zip) and extract it to a permanent folder.
 2. Open `edge://extensions` or `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked**. Select the `extension` folder inside the extracted archive.
 3. Open YouTube. For an existing tab, click the extension icon and choose **Open panel**. Button labels follow your selected interface language.
+
+**Do not install the GitHub “Code → Download ZIP” archive:** it contains source code, not a compiled extension. A “manifest is missing” error for `Enhanced-YouTube-Plus-main` means you selected the source folder. Use the release ZIP and select its `extension` subfolder, which contains `manifest.json`.
+
+Settings are saved automatically in the browser. Closing the panel, restarting the browser, and reloading or updating the same installation preserve them. Do not remove the extension or move it to a different folder to update it.
 
 Keep the extracted folder. To update, replace its files and click **Reload** on the extension card. Save any unsaved editor changes before refreshing YouTube. Export a backup before switching to a separate installation: different extension IDs have separate storage.
 

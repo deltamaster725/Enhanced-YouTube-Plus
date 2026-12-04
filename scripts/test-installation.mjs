@@ -5,4 +5,19 @@ await api.initializeInstallation('install','0.18.0');assert.equal(values['yte:ap
 await api.dismissWelcome();assert.equal((await api.onboardingRequest({type:'ONBOARDING_CLAIM'},1)).open,false);assert.equal((await api.onboardingRequest({type:'ONBOARDING_CLAIM'},1)).invitation,false);const manual=await api.onboardingRequest({type:'ONBOARDING_CLAIM',manual:true},1);assert.equal(manual.open,true);await api.onboardingRequest({type:'ONBOARDING_RELEASE',draft:manual.draft},1);
 values['yte:appearance:v1'].enabled=true;values['yte:note:v1:n']={body:'Keep me'};const old=structuredClone(values);await api.initializeInstallation('update','0.18.1');for(const key of Object.keys(old).filter(key=>key!==api.STARTUP_KEY))assert.deepEqual(values[key],old[key]);assert.equal(values[api.STARTUP_KEY].version,'0.18.1');assert.equal(values[api.STARTUP_KEY].welcome,'dismissed');
 values={'yte:appearance:v1':{custom:'existing'},'yte:note:v1:n':{body:'legacy'}};const legacy=structuredClone(values);await api.initializeInstallation('install','0.18.0');assert.deepEqual(values,legacy);await api.initializeInstallation('update','0.18.1');assert.deepEqual(values,legacy);
-console.log('PASS: clean-install neutral defaults/invitation/manual wizard, dismiss persistence, unchanged personal data on update and preserved legacy/imported data.');
+values={
+ [api.STARTUP_KEY]:{schemaVersion:1,welcome:'dismissed',version:'2.0.0'},
+ 'yte:interface-language:v1':'es',
+ 'yte:site-navigation:v1':{hideShorts:true,compact:true,hidden:['kids','lab','premium']},
+ 'yte:navigation-settings:v1':{zoomMode:'lower',chapterMode:'expanded',commentChapters:false},
+ 'yte:viewer-preferences':{showTimeline:false,expandAll:true},
+ 'yte:appearance:v1':{enabled:true,custom:'personal theme'},
+ 'yte:modules:v1':{appearance:false},
+ 'yte:note:v1:personal':{body:'Personal note'},
+ 'yte:publication-settings:v1':{enabled:true,endpoint:'https://example.com'}
+};
+const sameVersion=structuredClone(values);
+await api.initializeInstallation('update','2.0.0');assert.deepEqual(values,sameVersion);
+await api.initializeInstallation('install','2.0.0');assert.deepEqual(values,sameVersion);
+await api.initializeInstallation('chrome_update','2.0.0');assert.deepEqual(values,sameVersion);
+console.log('PASS: clean installation, persisted welcome, update/reload/repeated install preserve all saved settings and personal data.');
