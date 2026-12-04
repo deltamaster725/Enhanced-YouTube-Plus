@@ -7,6 +7,7 @@ import {useLauncherDrag} from './useLauncherDrag';
 import {FloatingMenu} from './FloatingMenu';
 import {SettingsSearch} from './SettingsSearch';
 import {NavigationOptions} from './NavigationOptions';
+import {SiteNavigationOptions} from './SiteNavigationOptions';
 
 import {AuthorInfoPanel} from './AuthorInfoPanel';
 import {useLocalizationChoice} from '../localization-runtime';
@@ -275,6 +276,7 @@ export function App() {
         <details><summary>{t("Модули расширения")}</summary><ModuleBoundary name={t("Модули")}><ModulesPanel /></ModuleBoundary></details>
         <label className="toggle-setting"><span>{t("Показывать таймлайн")}</span><input type="checkbox" checked={preferences.showTimeline} onChange={event => updatePreferences({ ...preferences, showTimeline: event.target.checked })} /></label>
         <details><summary>{t("Главы и Focus Zoom")}</summary><NavigationOptions/></details>
+        <details><summary>{t('Меню YouTube и Shorts')}</summary><SiteNavigationOptions/></details>
         <details><summary>{t("Оформление и свой UI")}</summary><ModuleBoundary name={t("Оформление")}><AppearancePanel /></ModuleBoundary></details>
         <details><summary>{t("Язык и локализация")}</summary><ModuleBoundary name={t("Язык")}><LanguagePanel/></ModuleBoundary></details>
         <details><summary>{t("Для продвинутых")}</summary>

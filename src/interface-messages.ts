@@ -316,3 +316,17 @@ export const englishDynamicMessages:Readonly<Record<string,string>>={
  'На полоске: масштабировать {value0}':'Zoom to {value0} on the timeline',
 };
 export const englishMessages:Readonly<Record<string,string>>=Object.freeze(Object.fromEntries(Object.entries({...englishInterfaceMessages,...englishSetupMessages,...englishTutorialMessages,...englishPreviewMessages,...englishTemplateMessages,...englishServiceMessages,...englishDynamicMessages}).map(([key,text])=>[key.trim(),text.trim()])));
+export const englishSiteNavigationMessages:Record<string,string>={
+ 'Некорректные настройки меню.':'Invalid menu settings.',
+ 'Не удалось загрузить настройки меню.':'Could not load menu settings.',
+ 'Не удалось сохранить настройки меню.':'Could not save menu settings.',
+ 'Меню YouTube и Shorts':'YouTube menu and Shorts',
+ 'Скрыть Shorts':'Hide Shorts',
+ 'Скрывает Shorts в меню, рекомендациях и поиске. Вместо пункта Shorts появляется логотип расширения: нажми, чтобы открыть панель. Прямые ссылки на Shorts остаются доступны.':'Hides Shorts in the menu, recommendations, and search. The extension logo replaces the Shorts menu entry: click it to open the panel. Direct Shorts links remain accessible.',
+ 'Компактное левое меню':'Compact sidebar',
+ 'Пункты левого меню':'Sidebar items',
+ 'Выбери, что показывать. Изменения действуют сразу; скрытые пункты можно вернуть в любой момент.':'Choose what to show. Changes apply immediately; hidden items can be restored at any time.',
+ 'Показать всё':'Show everything',
+ 'Игры':'Gaming','Новости':'News','Спорт':'Sports','Курсы':'Courses','Подкасты':'Podcasts','Прямые трансляции':'Live','Покупки':'Shopping','В тренде':'Trending',
+ 'YouTube Kids':'YouTube Kids','YouTube Labs':'YouTube Labs','YouTube Premium':'YouTube Premium','YouTube Music':'YouTube Music'
+};

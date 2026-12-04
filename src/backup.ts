@@ -1,4 +1,5 @@
 import {INTERFACE_LANGUAGE_KEY,normalizeLanguagePreference} from './interface-language';
+import {SITE_NAVIGATION_KEY,validateSiteNavigation} from './site-navigation';
 import { LANGUAGE_KEY, validateLanguageSettings, validateLocalization } from './localization';
 import {validateVisualNotes} from './visual-note-preferences';
 import {LAUNCHER_KEY,launcherPosition} from './ui/useLauncherDrag';
@@ -14,8 +15,9 @@ import { validateSpeedConfig } from './speed-rules';
 import { isSavedPosition } from './positions';
 
 export interface Backup {product:'YT Enhance+';schemaVersion:1;exportedAt:number;entries:Record<string,unknown>}
-export const recognizedKey=(key:string)=>key===INTERFACE_LANGUAGE_KEY || key===NAVIGATION_KEY || key===LAUNCHER_KEY || key===LANGUAGE_KEY || key===PRESETS_KEY || key===MODULES_KEY || key==='yte:viewer-preferences' || key===APPEARANCE_KEY || key===PLAYBACK_SETTINGS_KEY || /^yte:(bookmark|note|chapters|position|speed|localization|visual-notes):v1:/.test(key);
+export const recognizedKey=(key:string)=>key===SITE_NAVIGATION_KEY || key===INTERFACE_LANGUAGE_KEY || key===NAVIGATION_KEY || key===LAUNCHER_KEY || key===LANGUAGE_KEY || key===PRESETS_KEY || key===MODULES_KEY || key==='yte:viewer-preferences' || key===APPEARANCE_KEY || key===PLAYBACK_SETTINGS_KEY || /^yte:(bookmark|note|chapters|position|speed|localization|visual-notes):v1:/.test(key);
 function entry(key:string,value:unknown):unknown {
+  if(key===SITE_NAVIGATION_KEY)return validateSiteNavigation(value);
   if(key===INTERFACE_LANGUAGE_KEY){if(typeof value!=='string'||normalizeLanguagePreference(value)!==value)throw new Error('Invalid interface language.');return value;}
   if(key.startsWith('yte:visual-notes:v1:')){if(!/^[\w-]{11}$/.test(key.slice('yte:visual-notes:v1:'.length)))throw new Error('Некорректный ID настроек заметок.');return validateVisualNotes(value);}
   if(key===LAUNCHER_KEY)return launcherPosition(value);

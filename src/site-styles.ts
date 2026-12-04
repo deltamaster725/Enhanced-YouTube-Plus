@@ -56,7 +56,7 @@ ytd-thumbnail,yt-thumbnail-view-model{overflow:hidden}
 .ytSpecButtonShapeNextHost :is(span,yt-formatted-string),yt-button-shape button :is(span,yt-formatted-string){color:inherit!important}
 :is(.ytSpecButtonShapeNextFilled,.ytSpecButtonShapeNextFilledBlue,.yt-spec-button-shape-next--filled,.yt-spec-button-shape-next--call-to-action):not(ytd-consent-bump-v2-lightbox *,ytm-consent-bump-v2-renderer *){background:${c.accent}!important;color:${actionText}!important}
 ytd-feed-nudge-renderer,ytd-feed-nudge-renderer #dismissible,ytd-feed-nudge-renderer #content-wrapper,ytd-expandable-metadata-renderer #header,ytd-expandable-metadata-renderer #expanded{background:${surface}!important;color:${c.text}!important;border-radius:${skin.layout.radius}px!important}
-ytd-guide-renderer svg path,ytd-mini-guide-renderer svg path,ytd-masthead #guide-button svg path,ytd-masthead #end yt-icon svg path,ytd-masthead #search-icon-legacy svg path{fill:${c.text}!important}
+ytd-guide-renderer yt-icon,ytd-mini-guide-renderer yt-icon,ytd-masthead #guide-button yt-icon,ytd-masthead #end yt-icon,ytd-masthead #search-icon-legacy yt-icon{color:${c.text}!important}
 ytd-masthead #logo svg{color:${c.text}!important}
 ytd-masthead #logo-icon [fill="#282828"],ytd-masthead #logo-icon [fill="#212121"],ytd-masthead #logo-icon [fill="#0F0F0F"],ytd-masthead #logo-icon [fill="#0f0f0f"],ytd-masthead #logo-icon [fill="#000000"],ytd-masthead #logo-icon [fill="#000"],ytd-masthead #logo-icon [fill="black"]{fill:${c.text}!important}
 
@@ -64,7 +64,7 @@ ytd-popup-container tp-yt-paper-listbox,yt-multi-page-menu-renderer,yt-confirm-d
 tp-yt-paper-tooltip #tooltip{background:${c.surface}!important;color:${c.text}!important}
 ytd-masthead #logo, ytd-topbar-logo-renderer a#logo{pointer-events:auto!important;cursor:pointer!important;position:relative;z-index:1}
 ytd-topbar-logo-renderer #logo :is(svg,yt-icon,#logo-icon){pointer-events:none!important}
-ytd-masthead :is(#guide-button,#end button,#end a),.ytp-chrome-top :is(button,a){background:color-mix(in srgb,${c.surface} 92%,transparent)!important;color:${c.text}!important;border-radius:8px!important;box-shadow:0 1px 5px #0008;outline:1px solid color-mix(in srgb,${c.text} 24%,transparent);outline-offset:-1px}
+ytd-masthead :is(#guide-button,#end button,#end a){background:color-mix(in srgb,${c.surface} 92%,transparent)!important;color:${c.text}!important;border-radius:8px!important;box-shadow:0 1px 5px #0008;outline:1px solid color-mix(in srgb,${c.text} 24%,transparent);outline-offset:-1px}
 #description a,yt-attributed-string a,ytcp-app a{color:${c.accent}!important}
 #logo-icon [fill="#FF0000"],#logo-icon [fill="#ff0000"]{fill:${c.accent}!important}
 .ytp-play-progress,.ytp-scrubber-button,.ytp-volume-slider-handle:before,.ytp-menuitem[aria-checked=true] .ytp-menuitem-toggle-checkbox{background:${c.accent}!important}

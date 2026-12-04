@@ -20,6 +20,7 @@ No extension account or API key is required for local use. GitHub is the distrib
 - Timestamped notes, bookmarks, A–B repeat, and playback position recovery.
 - Optional colors, backgrounds, transparency, and outlines across supported YouTube pages and the extension panel.
 - Author tools for chapter projects, timed overlays, and translated video annotations.
+- Configurable sidebar items, a compact sidebar, and optional Shorts filtering. When Shorts are hidden, the extension logo replaces its sidebar entry and opens the panel.
 - Local JSON backups and project transfer.
 - Automatic interface language selection, a persistent manual choice, and bundled language packs for 113 language options.
 

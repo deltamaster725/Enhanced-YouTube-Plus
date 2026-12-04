@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+const bundle=await build({stdin:{contents:"export * from './src/site-navigation';export * from './src/backup';",resolveDir:process.cwd()},bundle:true,format:'esm',write:false});
+const api=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+for(const [url,kind] of [['https://www.youtubekids.com/','kids'],['/kids','kids'],['/new','lab'],['/testtube','lab'],['/shorts/abcdefghijk','shorts'],['https://music.youtube.com/','music'],['/feed/trending','trending'],['/channel/UCYfdidRxbB8Qhf0Nx7ioOYw','news'],['/watch?v=abcdefghijk',null],['/feed/subscriptions',null],['https://example.com/shorts/abcdefghijk',null],['https://youtube.com.example.org/new',null],['https://notyoutubekids.com/',null]])assert.equal(api.classifySidebarLink(url),kind,url);
+assert.deepEqual(api.validateSiteNavigation({hideShorts:true,compact:true,hidden:['kids','lab','kids'],unknown:true}),{hideShorts:true,compact:true,hidden:['kids','lab']});
+for(const value of [null,{}, {hideShorts:'true',compact:false,hidden:[]},{hideShorts:true,compact:false,hidden:['home']},{hideShorts:true,compact:false,hidden:'kids'}])assert.throws(()=>api.validateSiteNavigation(value));
+const settings={hideShorts:true,hidden:['kids','lab'],compact:true};
+const backup=api.makeBackup({[api.SITE_NAVIGATION_KEY]:settings,'unrelated-secret':'private'});
+assert.deepEqual(backup.entries,{[api.SITE_NAVIGATION_KEY]:settings});
+assert.deepEqual(api.planImport(backup,{[api.SITE_NAVIGATION_KEY]:api.defaultSiteNavigation},false).writes,{});
+assert.deepEqual(api.planImport(backup,{},false).writes,{[api.SITE_NAVIGATION_KEY]:settings});
+console.log('PASS: sidebar destinations, external URL isolation, settings validation, backup and import.');

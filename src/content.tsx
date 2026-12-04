@@ -1,4 +1,5 @@
 import {t} from './interface-locale';
+import {SiteNavigationRuntime} from './ui/SiteNavigationRuntime';
 import {useEffect} from 'react';
 import {useInterfaceLocale} from './ui/InterfaceLanguagePicker';
 import {languageDirection} from './interface-language';
@@ -26,7 +27,7 @@ function ManagedUI({shadow, studio}: {shadow: ShadowRoot; studio: boolean}) {
   useEffect(()=>{shadow.host.setAttribute('lang',locale.language);shadow.host.setAttribute('dir',languageDirection(locale.language));},[shadow,locale.language]);
   const {settings: modules} = useModules();
   if(!locale.ready)return null;
-  return <>{modules.appearance && <ModuleBoundary name={t("Оформление")} quiet><AppearanceRuntime shadow={shadow} /></ModuleBoundary>}{studio ? modules.creator && <ModuleBoundary name={t("Кнопка редактора")}><StudioApp /></ModuleBoundary> : <><ModuleBoundary name={t("Панель зрителя")}><App /></ModuleBoundary>{modules.localization&&<ModuleBoundary name={t("Локализация")} quiet><VisualLayer/></ModuleBoundary>}{modules.navigation && <ModuleBoundary name={t("Полоса плеера")} quiet><PlayerTimeline /></ModuleBoundary>}</>}</>;
+  return <>{modules.appearance && <ModuleBoundary name={t("Оформление")} quiet><AppearanceRuntime shadow={shadow} /></ModuleBoundary>}{studio ? modules.creator && <ModuleBoundary name={t("Кнопка редактора")}><StudioApp /></ModuleBoundary> : <><ModuleBoundary name={t("Панель зрителя")}><App /></ModuleBoundary>{modules.localization&&<ModuleBoundary name={t("Локализация")} quiet><VisualLayer/></ModuleBoundary>}{modules.navigation && <><SiteNavigationRuntime/><ModuleBoundary name={t("Полоса плеера")} quiet><PlayerTimeline /></ModuleBoundary></>}</>}</>;
 }
 
 const hostId = 'yt-enhance-plus-root';
